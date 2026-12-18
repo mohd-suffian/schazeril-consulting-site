@@ -27,7 +27,11 @@ LABEL org.opencontainers.image.source="https://github.com/mohd-suffian/schazeril
       org.opencontainers.image.revision=$GIT_SHA
 ENV APP_VERSION=$APP_VERSION GIT_SHA=$GIT_SHA
 
-RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
+# Runtime needs node only: patch the OS and drop npm, yarn and corepack (and their dependency CVEs).
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* \
+ && addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
  && mkdir -p .next /app/media && chown nextjs:nodejs .next /app/media
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
