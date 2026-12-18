@@ -96,7 +96,7 @@ jobs:
           docker push "$IMAGE:${{ steps.meta.outputs.tag }}"
           if [ "$GITHUB_REF_TYPE" = tag ]; then docker tag "$IMAGE:${{ steps.meta.outputs.tag }}" "$IMAGE:$GITHUB_REF_NAME" && docker push "$IMAGE:$GITHUB_REF_NAME"; fi
           echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:${{ steps.meta.outputs.tag }}")" >> "$GITHUB_OUTPUT"
-      - uses: sigstore/cosign-installer@v4
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign and verify (build fails if either fails)
         run: |
           cosign sign --yes "${{ steps.push.outputs.digest }}"
