@@ -12,6 +12,7 @@ import { Insights } from './collections/Insights'
 import { Enquiries } from './collections/Enquiries'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
+import { seedOnFirstStart } from './seed/insights'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -42,4 +43,9 @@ export default buildConfig({
   }),
   sharp,
   telemetry: false,
+  onInit: async (payload) => {
+    // Skip during `next build` and CLI runs where no database is expected.
+    if (process.env.NEXT_PHASE === 'phase-production-build') return
+    await seedOnFirstStart(payload)
+  },
 })

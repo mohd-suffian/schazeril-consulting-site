@@ -4,6 +4,9 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Added
+- Starter Ideas cards load automatically the first time the app starts on a new database (once only; deleted cards stay deleted).
+
 ## [0.3.0] - 2026-12-18 (develop, not released)
 
 ### Added

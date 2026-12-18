@@ -32,5 +32,6 @@ export const SiteSettings: GlobalConfig = {
     { name: 'linkedinCompany', type: 'text', label: 'LinkedIn company page', admin: { placeholder: SETTINGS_DEFAULTS.linkedinCompany } },
     { name: 'linkedinFounder', type: 'text', label: 'LinkedIn founder profile', admin: { placeholder: SETTINGS_DEFAULTS.linkedinFounder } },
     { name: 'footerTagline', type: 'textarea', admin: { placeholder: SETTINGS_DEFAULTS.footerTagline } },
+    { name: 'starterContentLoaded', type: 'checkbox', defaultValue: false, admin: { hidden: true } },
   ],
 }

@@ -1,9 +1,15 @@
 import * as migration_20261218_113513_initial from './20261218_113513_initial';
+import * as migration_20261218_125134_starter_content_flag from './20261218_125134_starter_content_flag';
 
 export const migrations = [
   {
     up: migration_20261218_113513_initial.up,
     down: migration_20261218_113513_initial.down,
-    name: '20261218_113513_initial'
+    name: '20261218_113513_initial',
+  },
+  {
+    up: migration_20261218_125134_starter_content_flag.up,
+    down: migration_20261218_125134_starter_content_flag.down,
+    name: '20261218_125134_starter_content_flag'
   },
 ];

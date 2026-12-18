@@ -508,6 +508,7 @@ export interface SiteSetting {
   linkedinCompany?: string | null;
   linkedinFounder?: string | null;
   footerTagline?: string | null;
+  starterContentLoaded?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -524,6 +525,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   linkedinCompany?: T;
   linkedinFounder?: T;
   footerTagline?: T;
+  starterContentLoaded?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
