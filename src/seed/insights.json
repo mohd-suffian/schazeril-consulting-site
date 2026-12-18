@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Scaling Without Chaos: a 20-part series",
+    "summary": "Why growth so often outpaces the operating model, and what leaders can do about it.",
+    "category": "ei",
+    "label": "Executive Insight",
+    "format": "LinkedIn series",
+    "externalUrl": "https://www.linkedin.com/in/schazerilshamsuddin/recent-activity/all/",
+    "featured": true,
+    "sample": false,
+    "showOnHome": true
+  },
+  {
+    "title": "Transformation fatigue is a design problem",
+    "summary": "When people stop believing in change, the issue is rarely motivation.",
+    "category": "oi",
+    "label": "SC | Outside-In",
+    "format": "Perspective",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": true
+  },
+  {
+    "title": "Decision rights: the quiet constraint on scale",
+    "summary": "How unclear decision authority slows execution as organisations grow.",
+    "category": "ar",
+    "label": "Article",
+    "format": "Article",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": true
+  },
+  {
+    "title": "The High-Performance EXOSYSTEM™",
+    "summary": "Seeing organisational performance as one interconnected system.",
+    "category": "fw",
+    "label": "Framework",
+    "format": "Framework",
+    "externalUrl": null,
+    "featured": false,
+    "sample": false,
+    "showOnHome": false
+  },
+  {
+    "title": "Leading through organisational complexity",
+    "summary": "A conversation on what changes when a business doubles in size.",
+    "category": "pv",
+    "label": "Podcast",
+    "format": "Episode",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": false
+  },
+  {
+    "title": "From transformation activity to value realisation",
+    "summary": "Why adoption, not go-live, is the moment that matters.",
+    "category": "ei",
+    "label": "Executive Insight",
+    "format": "Insight",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": false
+  },
+  {
+    "title": "What growing companies get wrong about scaling",
+    "summary": "Adding people and systems is not the same as building capacity.",
+    "category": "oi",
+    "label": "SC | Outside-In",
+    "format": "Perspective",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": false
+  },
+  {
+    "title": "Highlights from a Scaling Without Chaos Dialogue",
+    "summary": "Leaders on the moment their organisation outgrew its operating model.",
+    "category": "pv",
+    "label": "Video",
+    "format": "Video",
+    "externalUrl": null,
+    "featured": false,
+    "sample": true,
+    "showOnHome": false
+  }
+]

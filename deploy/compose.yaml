@@ -1,0 +1,42 @@
+# Runs on the staging or production server, in /srv/sc-web/<env>/ next to a .env file (chmod 600).
+# Nginx on the host proxies the domain to 127.0.0.1:${APP_PORT}. Ports never bind to 0.0.0.0, so Docker cannot bypass the firewall.
+name: sc-web
+services:
+  app:
+    image: ghcr.io/mohd-suffian/schazeril-consulting-site:${IMAGE_TAG:?set IMAGE_TAG}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://sc:${POSTGRES_PASSWORD}@db:5432/sc
+    ports:
+      - '127.0.0.1:${APP_PORT:-3100}:3000'
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 768m
+    logging: &logging
+      driver: json-file
+      options: { max-size: '10m', max-file: '5' }
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sc
+      POSTGRES_DB: sc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sc -d sc']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+    logging: *logging
+
+volumes:
+  pgdata:
+  media:

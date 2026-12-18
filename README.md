@@ -1,38 +1,91 @@
 # Schazeril Consulting website
 
-A static multi-page site. No build step is needed: GitHub Pages serves the files as they are.
+Website for Schazeril Consulting PLT. Built and maintained by KL Tech.
 
-## Pages
-| File | Page |
+Stack: Next.js 16, Payload CMS 3, PostgreSQL 16, Docker. Node 22, pnpm 10.
+
+## Branches and versions
+
+| Branch / tag | Purpose |
 |---|---|
-| `index.html` | Home |
-| `exosystem.html` | What We Do (the four pillars) |
-| `executive-advisor.html` | SC Executive Advisor |
-| `about.html` | Who We Are |
-| `contact.html` | Contact |
-| `404.html` | Not found page |
+| `develop` | All new work. Every push deploys to staging. |
+| `main` | Approved work only. Until go-live, GitHub Pages serves the static demo from `main` at sc.dn-lab.my. |
+| `vX.Y.Z` tags | Releases. A tag deploys to production after manual approval. |
 
-All pages share `assets/css/style.css`. Images are in `assets/img/`.
+The version lives only in `package.json`. To release: `pnpm version:set 1.0.0`, add the CHANGELOG entry, merge to `main`, tag `v1.0.0`.
 
-## Deploy to GitHub Pages
-1. Create a new repository, for example `schazeril-website`.
-2. Upload everything in this folder to the root of the repository, including the empty `.nojekyll` file.
-3. In the repository, go to **Settings > Pages**.
-4. Under **Build and deployment**, set Source to **Deploy from a branch**, then select the `main` branch and the `/ (root)` folder. Save.
-5. After a minute or two the site is live at `https://<username>.github.io/schazeril-website/`.
+## Project layout
 
-## Custom domain (optional)
-1. In **Settings > Pages > Custom domain**, enter the domain, for example `www.schazeril.com`.
-2. At the domain registrar, add a CNAME record pointing `www` to `<username>.github.io`.
-3. Tick **Enforce HTTPS** once the certificate is issued.
+```
+src/app/(frontend)/   Public pages (ported from legacy/v2), layout, contact form action, /api/health
+src/app/(payload)/    Payload admin at /admin and API at /api (generated, do not edit)
+src/collections/      Page copy, Insights, Enquiries, Media, Users
+src/globals/          Contact details
+src/content/          Built-in page text (fallback when a CMS field is empty)
+src/components/       Header, footer, Ideas grid, contact form, page scripts
+src/migrations/       Database migrations (applied on app start in production)
+deploy/               Server compose file and deploy script
+scripts/              Smoke test, version script, V2 port script (one-off record)
+legacy/               Static demos: v1, v2, coming soon page
+```
 
-## Before going live
-- **Contact form:** GitHub Pages cannot process forms. Create a free endpoint at Formspree (or similar) and replace `YOUR_FORM_ID` in `contact.html`.
-- **Portrait:** replace `assets/img/schazeril.jpg` with the original high-resolution photo (square, at least 1200 x 1200 px).
-- **Logo:** replace `assets/img/logo-white.png` and `assets/img/logo.png` with the original vector or high-resolution files.
-- **Content:** confirm the pillar descriptions and "Signs you need this" lists on `exosystem.html` with Schazeril.
+## What the CMS edits (hybrid)
+
+Page layouts stay in code. In `/admin` SC can edit:
+
+- **Page copy**: browser title, search description and top banner text per page. Empty fields keep the built-in text.
+- **Insights**: the cards on the Ideas page and the three on the home page.
+- **Contact details**: phone, WhatsApp, LinkedIn, office, footer tagline.
+- **Enquiries**: messages from the Talk to SC form (read only for the public API).
+
+## Local development
+
+```bash
+cp .env.example .env            # set DATABASE_URL to a local Postgres and a PAYLOAD_SECRET
+pnpm install
+pnpm dev                        # http://localhost:3000, admin at /admin (create the first user there)
+pnpm seed                       # once: loads the Ideas cards from the V2 demo
+```
+
+In dev, Payload pushes schema changes to the local database automatically. Before committing a schema change, run `pnpm migrate:create <name>` and commit the new file in `src/migrations/`.
+
+Checks before a pull request: `pnpm lint && pnpm typecheck && pnpm build`, then `pnpm start` and `pnpm test:smoke`.
+
+## Pipeline
+
+`.github/workflows/pipeline.yml`, following the KL Tech DevOps standard:
+
+1. **check** (every push and PR): lint, type-check, gitleaks, `pnpm audit`, build, smoke test of the production build against Postgres.
+2. **image**: Docker build, Trivy scan (fails on fixable critical/high), push to `ghcr.io/mohd-suffian/schazeril-consulting-site:sha-<7>`, cosign sign and verify.
+3. **staging**: on `develop`, SSH deploy plus smoke test. Skipped until `STAGING_HOST` is set.
+4. **production**: on `v*.*.*` tags, same image, waits for approval on the `production` environment.
+
+GitHub settings needed (repo > Settings):
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `DEPLOY_USER` | Deploy user on the servers |
+| Variable | `STAGING_HOST`, `STAGING_URL` | Hetzner staging host, staging URL |
+| Variable | `PRODUCTION_HOST`, `PRODUCTION_URL` | Production host, live URL |
+| Secret | `DEPLOY_SSH_KEY` | Private key limited to running `deploy.sh` |
+| Secret | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan` output for both hosts |
+| Environment | `production` | Required reviewer: Suffian |
+
+## Server setup (once per server)
+
+1. Install Docker Engine and the Compose plugin. Take a server snapshot first.
+2. `mkdir -p /srv/sc-web/staging` (or `production`), copy `deploy/compose.yaml` into it and `deploy/deploy.sh` to `/srv/sc-web/deploy.sh`.
+3. Create `.env` there with `chmod 600`: `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL`, `APP_PORT`.
+4. Log in to GHCR with a read-only token: `docker login ghcr.io`.
+5. Nginx proxies the domain to `127.0.0.1:$APP_PORT`, with a Let's Encrypt certificate.
+6. Backups: nightly `pg_dump` and the `media` volume to off-site storage (restic), per the DevOps standard.
+
+Rollback: `deploy.sh <env-dir> <previous-tag>`. `releases.log` in the env dir lists past tags. A pre-deploy database dump is in `backups/`.
+
+## Delivery
+
+Built with the KL Tech Agentic Coding Framework. Every change is reviewed by a KL Tech engineer before it reaches `main`.
 
 ## Photography
-Photos are free under the Unsplash License and load directly from Unsplash (see `PHOTOS` in the build script):
-Igor Savelev (KL skyline at sunset), Elliot Andrews (KL skyline), Filipe Freitas (Merdeka 118), Vitaly Gariev (two meeting photos).
-Swap them for client-owned photography when available.
+
+Photos in the legacy demos are free under the Unsplash License: Igor Savelev, Elliot Andrews, Filipe Freitas, Vitaly Gariev. Swap for client-owned photography when available.
