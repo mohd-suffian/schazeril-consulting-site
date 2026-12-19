@@ -4,8 +4,22 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Changed (phase 1 scope, SOW-2026-0001 v2.1, and SC feedback of 15 Nov 2026)
+- Pages restructured to the SOW page inventory inside the four-pillar navigation (Home, Ideas, Diagnosis, Dialogue, Transform).
+- New pages: Founder, Books (modal per book with a shareable link), Video Podcasts, Insight article template.
+- Transform is the How We Help page, with the Executive Advisory one-pager PDF download.
+- About covers positioning, approach and the three core offerings in brief; the founder profile moved to its own page.
+- Removed the four situation pages and the program page (not in phase 1); their addresses redirect to Transform or Diagnosis.
+- Brand: homepage headline "Building Organizations That Perform." with the supporting statement; "Start a Conversation" everywhere;
+  SCHAZERIL CONSULTING in capitals and SCHAZERIL CONSULTING PLT in the footer; horizontal logo lockup in header and footer;
+  new closing section on every page.
+- American English throughout (organization, program, behavior, inquiry).
+
 ### Added
-- Starter Ideas cards load automatically the first time the app starts on a new database (once only; deleted cards stay deleted).
+- Content panel for the Handover Test: Insights with draft, publish and unpublish, article body and cover; Books with cover,
+  synopsis and purchase links; Video podcasts from YouTube links (privacy-enhanced embeds).
+- Site settings: email on the contact page, Executive Advisory one-pager upload, Google Analytics ID (loads only when set).
+- Starter content loads once per database, versioned (insights, then books); existing cards keep their published state on upgrade.
 
 ## [0.3.0] - 2026-12-18 (develop, not released)
 

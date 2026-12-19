@@ -1,3 +1,4 @@
+// RETIRED (19 Dec 2026): pages have been restructured and edited by hand since. Do not re-run; it would overwrite them.
 // One-off port of the static V2 demo (legacy/v2) into Next.js pages.
 // Usage: node scripts/port-v2.mjs
 // Writes src/app/(frontend)/**/page.tsx, src/content/page-defaults.ts and src/seed/insights.json.

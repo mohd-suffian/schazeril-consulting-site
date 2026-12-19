@@ -13,10 +13,7 @@ export async function Footer() {
           <div>
             <div className="fbrand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/img/logo-mark-white.png" alt="" width={42} height={40} />
-              <div className="wordmark">
-                Schazeril <span>Consulting</span>
-              </div>
+              <img src="/assets/img/logo-h-white.png" alt="SCHAZERIL CONSULTING" width={160} height={48} />
             </div>
             <p className="ftag">
               {tagline.map((line, i) => (
@@ -30,17 +27,19 @@ export async function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/ideas">Ideas</Link></li>
+              <li><Link href="/ideas">Executive Insights</Link></li>
+              <li><Link href="/ideas/books">Books</Link></li>
+              <li><Link href="/ideas/podcasts">Video Podcasts</Link></li>
               <li><Link href="/diagnosis">Diagnosis</Link></li>
               <li><Link href="/dialogue">Dialogue</Link></li>
-              <li><Link href="/transform">Transform</Link></li>
+              <li><Link href="/transform">How We Help</Link></li>
             </ul>
           </div>
           <div>
             <h4>Company</h4>
             <ul>
               <li><Link href="/about">About SC</Link></li>
-              <li><Link href="/about#founder">Founder</Link></li>
+              <li><Link href="/founder">Founder</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><a href={s.linkedinCompany} target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
@@ -57,7 +56,7 @@ export async function Footer() {
       </div>
       <div className="fbar">
         <div className="wrap">
-          <span>&copy; {new Date().getFullYear()} Schazeril Consulting PLT. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} SCHAZERIL CONSULTING PLT. All rights reserved.</span>
           <span>
             Powered by <b><a href="https://kltech.my" target="_blank" rel="noopener">KL Tech</a></b>
           </span>

@@ -4,7 +4,7 @@ import { payloadClient } from '@/lib/content'
 
 export type EnquiryState = { status: 'idle' | 'ok' | 'error'; message?: string }
 
-const INTERESTS = ['General', 'OED', 'Dialogue', 'Transform', 'Programme', 'Advisory']
+const INTERESTS = ['General', 'OED', 'Dialogue', 'Transform', 'Program', 'Advisory']
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const field = (fd: FormData, name: string, max: number) => String(fd.get(name) ?? '').trim().slice(0, max)
@@ -36,7 +36,7 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
     })
     return { status: 'ok' }
   } catch (err) {
-    console.error('Enquiry could not be saved', err instanceof Error ? err.message : err)
+    console.error('Inquiry could not be saved', err instanceof Error ? err.message : err)
     return { status: 'error', message: 'Sorry, your message could not be sent. Please call or WhatsApp us instead.' }
   }
 }

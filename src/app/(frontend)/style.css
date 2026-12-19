@@ -293,7 +293,7 @@ textarea{min-height:130px;resize:vertical}
 .ftop{padding:64px 0 48px}
 .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
 .fbrand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.fbrand img{height:40px;width:auto}
+.fbrand img{height:48px;width:auto}
 .wordmark{font-size:19px;font-weight:700;color:var(--white)}
 .wordmark span{font-weight:300}
 .ftag{font-family:var(--serif);font-style:italic;color:#d2c19c;font-size:17px;line-height:1.5}
@@ -484,3 +484,48 @@ textarea{min-height:130px;resize:vertical}
 
 @media (max-width:1024px){.ocards{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(3){border-left:0;padding-left:0}.glance div:nth-child(n+3){border-top:1px solid var(--line)}.insight.feature{grid-column:span 2}}
 @media (max-width:640px){.insight.feature{grid-column:auto}.insight.feature h3{font-size:26px}.glance{grid-template-columns:1fr}.glance div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.jumps a{padding:14px 0 14px;margin-right:20px}.phero2 .wrap{padding-top:48px}}
+
+/* ---- Phase 1 additions (SOW-2026-0001 v2.1) ---- */
+/* one-pager download */
+.download{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:56px;padding:30px 34px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.download h3{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--navy);margin:8px 0 6px}
+.download p{font-size:15px}
+.download .btn{flex:none}
+/* book covers */
+.cover-img{flex:none;width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:0 14px 30px rgba(20,35,79,.18)}
+/* books page */
+.booklist{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.book-btn{font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.book-btn > span{display:flex;flex-direction:column;gap:8px}
+.book-btn .h3{display:block}
+.book-btn:hover .h3{text-decoration:underline;text-underline-offset:4px}
+.sub{color:var(--slate);font-size:16px}
+.book-modal{border:0;border-radius:14px;padding:0;max-width:min(880px,calc(100vw - 32px));width:100%;margin:auto;color:var(--text)}
+.book-modal::backdrop{background:rgba(20,35,79,.55)}
+.book-modal-inner{position:relative;display:flex;gap:36px;padding:44px}
+.book-modal-inner .copy{margin-top:14px}
+.book-modal-inner .cover,.book-modal-inner .cover-img{width:190px}
+.modal-close{position:absolute;top:14px;right:18px;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:var(--slate)}
+.share{background:none;border:0;font:inherit;cursor:pointer;margin-top:22px;display:inline-block;color:var(--navy)}
+/* video */
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.episodes{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.episode h3{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--navy);margin:18px 0 8px}
+.episode p{font-size:15.5px}
+/* article */
+.byline{margin-top:22px;font-size:14px;color:var(--slate)}
+.prose{max-width:760px}
+.prose .article-cover{border-radius:12px;margin-bottom:40px;width:100%}
+.prose p{margin:0 0 1.2em}
+.prose h2{font-family:var(--serif);font-weight:500;font-size:32px;color:var(--navy);margin:1.6em 0 .5em}
+.prose h3{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--navy);margin:1.4em 0 .4em}
+.prose ul,.prose ol{margin:0 0 1.2em 1.3em}
+.prose li{margin:.3em 0}
+.prose blockquote{border-left:3px solid var(--gold);padding-left:20px;font-family:var(--serif);font-size:22px;color:var(--navy);margin:1.5em 0}
+.prose a{color:var(--navy)}
+@media (max-width:900px){
+  .booklist,.episodes{grid-template-columns:1fr}
+  .download{flex-direction:column;align-items:flex-start}
+  .book-modal-inner{flex-direction:column;padding:32px 24px;gap:24px}
+}

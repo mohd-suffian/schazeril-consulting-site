@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Closing } from '@/components/Closing'
 import { getPageCopy, pageMetadata, getInsights } from '@/lib/content'
 import { InsightsGrid } from '@/components/InsightsGrid'
+import { BooksAndPodcasts } from '@/components/BooksAndPodcasts'
 
-// Ported from legacy/v2/ideas.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
+// Ideas pillar. Doubles as the Executive Insights listing (SOW page 5). Hero copy and SEO come from Payload (Page copy).
 const KEY = 'ideas'
 
 export function generateMetadata(): Promise<Metadata> {
@@ -23,13 +25,17 @@ export default async function IdeasPage() {
           <p className="lead">{copy.heroLead}</p>
           <nav className="jumps" aria-label="On this page">
             <a href="#insights">Insights</a>
-            <a href="#books">Books</a>
+            <a href="#books">Books and podcasts</a>
             <a href="#frameworks">Frameworks</a>
           </nav>
         </div>
       </section>
       <section className="section" id="insights">
         <div className="wrap">
+          <div className="head">
+            <h2 className="h2">Executive Insights</h2>
+            <p className="lead">Newest first. Filter by type.</p>
+          </div>
           <div className="filters" role="tablist">
             <button className="on" data-cat="all">All</button>
             <button data-cat="ei">Executive Insights</button>
@@ -41,59 +47,20 @@ export default async function IdeasPage() {
           </div>
           <InsightsGrid items={insights} />
           <p className="note" style={{ marginTop: "26px" }}>
-            Items marked Sample are placeholders. In the live site, SC publishes and categorises content through the content management system.
+            Items marked Sample are placeholders until SC's own content is published.
           </p>
         </div>
       </section>
       <section className="section paper" id="books">
         <div className="wrap">
           <div className="head">
-            <h2 className="h2">Books</h2>
-            <p className="lead">SC's published perspectives on organisational change.</p>
+            <h2 className="h2">Books and video podcasts</h2>
+            <p className="lead">SC's published perspectives on organizational change, and conversations on record.</p>
           </div>
-          <div className="books">
-            <div className="book">
-              <div className="cover">
-                <small>Schazeril Consulting</small>
-                <div>
-                  <div className="bar"></div>
-                  <b style={{ display: "block", marginTop: "10px" }}>Enough Change</b>
-                </div>
-              </div>
-              <div>
-                <div className="caps" style={{ color: "var(--gold)" }}>Book</div>
-                <h3>Enough Change</h3>
-                <p>
-                  An SC publication on organisational change. Synopsis and cover to be supplied by SC.
-                </p>
-                <Link className="arrow-link" href="/ideas#books">Learn more</Link>
-              </div>
-            </div>
-            <div className="book">
-              <div className="cover alt">
-                <small>Schazeril Consulting</small>
-                <div>
-                  <div className="bar"></div>
-                  <b style={{ display: "block", marginTop: "10px" }}>What Change?</b>
-                </div>
-              </div>
-              <div>
-                <div className="caps" style={{ color: "var(--gold)" }}>Book</div>
-                <h3>What Change?</h3>
-                <p>
-                  An SC publication on organisational change. Synopsis and cover to be supplied by SC.
-                </p>
-                <Link className="arrow-link" href="/ideas#books">Learn more</Link>
-              </div>
-            </div>
-            <div className="media">
-              <div className="caps">SC | Outside-In</div>
-              <h3>Perspectives from outside the organisation looking in</h3>
-              <p>Independent observations on how organisations grow, stall and transform.</p>
-              <div style={{ marginTop: "20px" }}>
-                <Link className="btn btn-light btn-sm" href="/ideas#insights">Read Outside-In</Link>
-              </div>
-            </div>
+          <BooksAndPodcasts />
+          <div className="btns">
+            <Link className="arrow-link" href="/ideas/books">All books</Link>
+            <Link className="arrow-link" href="/ideas/podcasts">All video podcasts</Link>
           </div>
         </div>
       </section>
@@ -129,21 +96,12 @@ export default async function IdeasPage() {
             <div className="dim">
               <small>04</small>
               <b>Empowerment</b>
-              <p>The routines and leadership behaviours that let people act like owners.</p>
+              <p>The routines and leadership behaviors that let people act like owners.</p>
             </div>
           </div>
         </div>
       </section>
-      <section className="closing">
-        <div className="wrap">
-          <div>
-            <h2>Ready to scale without chaos?</h2>
-            <p>Start a conversation with SC about where your organisation is today.</p>
-          </div>
-          {' '}
-          <Link className="btn btn-light" href="/contact">Talk to SC</Link>
-        </div>
-      </section>
+      <Closing />
     </>
   )
 }

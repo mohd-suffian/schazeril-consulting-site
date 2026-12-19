@@ -8,10 +8,10 @@ import { submitEnquiry, type EnquiryState } from '@/app/(frontend)/contact/actio
 
 const OPTIONS = [
   ['General', 'A general conversation'],
-  ['OED', 'Organisational Effectiveness Diagnosis (OED)'],
+  ['OED', 'Organizational Effectiveness Diagnosis (OED)'],
   ['Dialogue', 'Scaling Without Chaos Executive Dialogue'],
   ['Transform', "One of SC's three core offerings"],
-  ['Programme', 'A capability programme'],
+  ['Program', 'A capability program'],
   ['Advisory', 'SC Executive Advisor'],
 ] as const
 
@@ -60,7 +60,7 @@ function EnquiryForm() {
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <div>
-        <button className="btn btn-navy" type="submit" disabled={pending}>{pending ? 'Sending...' : 'Send enquiry'}</button>
+        <button className="btn btn-navy" type="submit" disabled={pending}>{pending ? 'Sending...' : 'Send inquiry'}</button>
       </div>
       {state.status === 'error' ? <p className="note" role="alert">{state.message}</p> : null}
       <p className="note">Your details are kept confidential. See our <Link href="/privacy">Privacy Policy</Link>.</p>

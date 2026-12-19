@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Closing } from '@/components/Closing'
 import { getPageCopy, pageMetadata } from '@/lib/content'
 
 // Ported from legacy/v2/diagnosis.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
@@ -44,7 +45,7 @@ export default async function DiagnosisPage() {
             </div>
             <div>
               <div className="caps">Availability</div>
-              <b>By enquiry now; online soon</b>
+              <b>By inquiry now; online soon</b>
             </div>
           </div>
         </div>
@@ -52,9 +53,9 @@ export default async function DiagnosisPage() {
       <section className="section" id="why">
         <div className="wrap split">
           <div>
-            <h2 className="h2">Why organisational diagnosis matters</h2>
+            <h2 className="h2">Why organizational diagnosis matters</h2>
             <p className="lead">
-              Most performance problems show up as symptoms: missed targets, slow decisions, initiatives that fade. Treating symptoms one by one rarely works, because the causes sit in how the organisation works as a whole.
+              Most performance problems show up as symptoms: missed targets, slow decisions, initiatives that fade. Treating symptoms one by one rarely works, because the causes sit in how the organization works as a whole.
             </p>
             <p className="lead">
               The OED looks beneath the symptoms, so investment goes where it will actually make a difference.
@@ -63,10 +64,10 @@ export default async function DiagnosisPage() {
           <div className="statements">
             <div className="statement">
               <h3>See the system, not just the symptoms</h3>
-              <p>Understand how structure, process, decisions and behaviour interact.</p>
+              <p>Understand how structure, process, decisions and behavior interact.</p>
             </div>
             <div className="statement">
-              <h3>Prioritise with evidence</h3>
+              <h3>Prioritize with evidence</h3>
               <p>Focus effort on the conditions that matter most.</p>
             </div>
             <div className="statement">
@@ -103,7 +104,7 @@ export default async function DiagnosisPage() {
             <div className="dim">
               <small>04</small>
               <b>Empowerment</b>
-              <p>The routines and leadership behaviours that let people act like owners.</p>
+              <p>The routines and leadership behaviors that let people act like owners.</p>
             </div>
           </div>
         </div>
@@ -114,10 +115,10 @@ export default async function DiagnosisPage() {
           <div className="steps">
             <div className="step">
               <h3>Register your interest</h3>
-              <p>Tell us about your organisation and what prompted the diagnosis.</p>
+              <p>Tell us about your organization and what prompted the diagnosis.</p>
             </div>
             <div className="step">
-              <h3>Share organisational input</h3>
+              <h3>Share organizational input</h3>
               <p>Structured questionnaires and conversations with selected leaders and teams.</p>
               <span className="soon">Secure online input: coming</span>
             </div>
@@ -128,7 +129,7 @@ export default async function DiagnosisPage() {
             </div>
             <div className="step">
               <h3>Report and debrief</h3>
-              <p>A customised report on sources of friction, with a leadership debrief.</p>
+              <p>A customized report on sources of friction, with a leadership debrief.</p>
             </div>
           </div>
         </div>
@@ -138,11 +139,11 @@ export default async function DiagnosisPage() {
           <div>
             <h2 className="h2">What you receive</h2>
             <p className="lead">
-              Clear, evidence-based insight into how your organisation is working, and where it is not.
+              Clear, evidence-based insight into how your organization is working, and where it is not.
             </p>
             <ul className="chev">
-              <li>A customised diagnostic report</li>
-              <li>Key sources of organisational friction, prioritised</li>
+              <li>A customized diagnostic report</li>
+              <li>Key sources of organizational friction, prioritized</li>
               <li>Potential intervention areas</li>
               <li>A leadership debrief with SC</li>
             </ul>
@@ -151,7 +152,7 @@ export default async function DiagnosisPage() {
             <div className="caps">Next steps</div>
             <h3>From diagnosis to action</h3>
             <p>
-              Many organisations follow the OED with an Executive Dialogue or one of SC's three core offerings. Some use the findings internally. Either way, the choice is yours.
+              Many organizations follow the OED with an Executive Dialogue or one of SC's three core offerings. Some use the findings internally. Either way, the choice is yours.
             </p>
             <div className="btns">
               <Link className="btn btn-navy" href="/contact?topic=OED">Start an assessment</Link>
@@ -163,16 +164,7 @@ export default async function DiagnosisPage() {
           </div>
         </div>
       </section>
-      <section className="closing">
-        <div className="wrap">
-          <div>
-            <h2>Ready to scale without chaos?</h2>
-            <p>Start a conversation with SC about where your organisation is today.</p>
-          </div>
-          {' '}
-          <Link className="btn btn-light" href="/contact">Talk to SC</Link>
-        </div>
-      </section>
+      <Closing />
     </>
   )
 }

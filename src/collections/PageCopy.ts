@@ -3,7 +3,7 @@ import { pageDefaults } from '../content/page-defaults'
 
 const pageOptions = Object.entries(pageDefaults).map(([value, d]) => ({
   value,
-  label: `${d.route}  (${d.metaTitle.replace(' | Schazeril Consulting', '')})`,
+  label: `${d.route}  (${d.metaTitle.replace(' | SCHAZERIL CONSULTING', '')})`,
 }))
 
 // Hybrid CMS: page layouts stay in code; each page's SEO and hero copy can be edited here.
@@ -14,6 +14,7 @@ export const PageCopy: CollectionConfig = {
   admin: {
     useAsTitle: 'page',
     defaultColumns: ['page', 'heroTitle', 'updatedAt'],
+    group: 'Website content',
     description: 'Edit the page title, search description and top banner text of a page. Leave a field empty to keep the built-in text.',
   },
   access: { read: () => true },

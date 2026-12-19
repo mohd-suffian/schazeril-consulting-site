@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Closing } from '@/components/Closing'
 import { getPageCopy, pageMetadata, getInsights } from '@/lib/content'
 import { InsightsGrid } from '@/components/InsightsGrid'
+import { BooksAndPodcasts } from '@/components/BooksAndPodcasts'
 
-// Ported from legacy/v2/index.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
+// Home page (SOW page 1). Hero copy and SEO come from Payload (Page copy).
 const KEY = 'home'
 
 export function generateMetadata(): Promise<Metadata> {
@@ -23,7 +25,7 @@ export default async function HomePage() {
               <h1>{copy.heroTitle}{' '}{copy.heroTitleEm ? <em>{copy.heroTitleEm}</em> : null}</h1>
               <p className="lead">{copy.heroLead}</p>
               <div className="btns">
-                <Link className="btn btn-light" href="/contact">Talk to SC</Link>
+                <Link className="btn btn-light" href="/contact">Start a Conversation</Link>
                 <a className="btn btn-ghost" href="#familiar">Where are you today?</a>
               </div>
             </div>
@@ -43,7 +45,7 @@ export default async function HomePage() {
             <Link className="way2" href="/diagnosis">
               <small>Diagnosis</small>
               <b>See what's real{' '}<i>→</i></b>
-              <span>Organisational Effectiveness Diagnosis</span>
+              <span>Organizational Effectiveness Diagnosis</span>
             </Link>
             {' '}
             <Link className="way2" href="/dialogue">
@@ -55,7 +57,7 @@ export default async function HomePage() {
             <Link className="way2" href="/transform">
               <small>Transform</small>
               <b>Make it happen{' '}<i>→</i></b>
-              <span>Three core offerings and programmes</span>
+              <span>Three core offerings and programs</span>
             </Link>
           </nav>
         </div>
@@ -65,36 +67,36 @@ export default async function HomePage() {
           <div className="head">
             <h2 className="h2">Does this sound familiar?</h2>
             <p className="lead">
-              Most organisations do not lack strategy. They lack the organisational conditions to execute it as they grow.
+              Most organizations do not lack strategy. They lack the organizational conditions to execute it as they grow.
             </p>
           </div>
           <div className="situations">
-            <Link className="situation" href="/situation-growth">
-              <h3>Growth is outpacing how the organisation works.</h3>
+            <Link className="situation" href="/transform#o1">
+              <h3>Growth is outpacing how the organization works.</h3>
               <p>
                 What worked at fifty people is straining at five hundred. Coordination problems keep coming back.
               </p>
               <span className="go">How SC helps</span>
             </Link>
             {' '}
-            <Link className="situation" href="/situation-performance">
+            <Link className="situation" href="/diagnosis">
               <h3>Performance is slowing, and no one can say exactly why.</h3>
               <p>The symptoms are visible, but the underlying sources of friction are not.</p>
               <span className="go">How SC helps</span>
             </Link>
             {' '}
-            <Link className="situation" href="/situation-transformation">
+            <Link className="situation" href="/transform#o2">
               <h3>A major transformation is not delivering the value expected.</h3>
               <p>
-                ERP, restructuring or M&A activity is running, but adoption and value realisation lag behind.
+                ERP, restructuring or M&A activity is running, but adoption and value realization lag behind.
               </p>
               <span className="go">How SC helps</span>
             </Link>
             {' '}
-            <Link className="situation" href="/situation-decisions">
+            <Link className="situation" href="/transform#o3">
               <h3>Too many decisions still land on the leadership team.</h3>
               <p>
-                Senior leaders need a trusted practitioner perspective, and stronger capability inside the organisation.
+                Senior leaders need a trusted practitioner perspective, and stronger capability inside the organization.
               </p>
               <span className="go">How SC helps</span>
             </Link>
@@ -107,7 +109,7 @@ export default async function HomePage() {
             <div className="caps">The thinking behind SC</div>
             <h2 className="h2" style={{ marginTop: "14px" }}>Performance at scale is a system, not an initiative.</h2>
             <p className="lead">
-              The High-Performance EXOSYSTEM™ is how SC sees organisations: as one interconnected system rather than a collection of separate functions, projects and initiatives. Sustained performance comes from how the whole organisation works together.
+              The High-Performance EXOSYSTEM™ is how SC sees organizations: as one interconnected system rather than a collection of separate functions, projects and initiatives. Sustained performance comes from how the whole organization works together.
             </p>
             <div className="btns">
               <Link className="btn btn-light" href="/transform#approach">Explore the EXOSYSTEM™</Link>
@@ -134,7 +136,7 @@ export default async function HomePage() {
             <div className="dim">
               <small>04</small>
               <b>Empowerment</b>
-              <p>The routines and leadership behaviours that let people act like owners.</p>
+              <p>The routines and leadership behaviors that let people act like owners.</p>
             </div>
           </div>
         </div>
@@ -155,9 +157,9 @@ export default async function HomePage() {
             {' '}
             <Link className="pillar" href="/diagnosis">
               <div className="caps">Diagnosis</div>
-              <h3>Understanding organisational reality</h3>
+              <h3>Understanding organizational reality</h3>
               <p>
-                The Organisational Effectiveness Diagnosis (OED) identifies the sources of friction.
+                The Organizational Effectiveness Diagnosis (OED) identifies the sources of friction.
               </p>
               <span className="arrow-link">Explore Diagnosis</span>
             </Link>
@@ -174,7 +176,7 @@ export default async function HomePage() {
             <Link className="pillar" href="/transform">
               <div className="caps">Transform</div>
               <h3>From understanding to action</h3>
-              <p>Three core offerings and capability programmes that create sustained improvement.</p>
+              <p>Three core offerings and capability programs that create sustained improvement.</p>
               <span className="arrow-link">Explore Transform</span>
             </Link>
           </div>
@@ -200,7 +202,7 @@ export default async function HomePage() {
               <div className="row less"><b>Less</b><span>Transformation activity without value</span></div>
               <div className="row more">
                 <b>More</b>
-                <span>Adoption and a clear path to value realisation</span>
+                <span>Adoption and a clear path to value realization</span>
               </div>
             </div>
             <div className="lm">
@@ -214,7 +216,7 @@ export default async function HomePage() {
             <div className="lm">
               <h3>Performance that lasts.</h3>
               <div className="row less"><b>Less</b><span>Improvements that fade after a quarter</span></div>
-              <div className="row more"><b>More</b><span>Capability that remains in the organisation</span></div>
+              <div className="row more"><b>More</b><span>Capability that remains in the organization</span></div>
             </div>
           </div>
         </div>
@@ -235,13 +237,13 @@ export default async function HomePage() {
                 <div className="statement">
                   <h3>Built from operating reality</h3>
                   <p>
-                    Two decades inside large organisations running transformation, not only advising on it.
+                    Two decades inside large organizations running transformation, not only advising on it.
                   </p>
                 </div>
                 <div className="statement">
-                  <h3>The whole organisation, not one function</h3>
+                  <h3>The whole organization, not one function</h3>
                   <p>
-                    The High-Performance EXOSYSTEM™ connects structure, process, decisions and behaviour.
+                    The High-Performance EXOSYSTEM™ connects structure, process, decisions and behavior.
                   </p>
                 </div>
                 <div className="statement">
@@ -255,14 +257,14 @@ export default async function HomePage() {
             <div className="quote">
               <blockquote>“Client testimonial to be supplied by SC, with the client's permission.”</blockquote>
               <cite>
-                Name, title, organisation{' '}
+                Name, title, organization{' '}
                 <span className="sample">Sample</span>
               </cite>
             </div>
             <div className="quote" style={{ marginTop: "20px" }}>
               <blockquote>“A second testimonial, ideally from a CEO or business owner.”</blockquote>
               <cite>
-                Name, title, organisation{' '}
+                Name, title, organization{' '}
                 <span className="sample">Sample</span>
               </cite>
             </div>
@@ -273,7 +275,7 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="head">
             <h2 className="h2">Executive Insights</h2>
-            <p className="lead">Selected perspectives on growth, organisational complexity and transformation.</p>
+            <p className="lead">Selected perspectives on growth, organizational complexity and transformation.</p>
           </div>
           <InsightsGrid items={insights} plain />
           <div className="btns"><Link className="arrow-link" href="/ideas">All insights</Link></div>
@@ -282,49 +284,7 @@ export default async function HomePage() {
       <section className="section paper" id="books">
         <div className="wrap">
           <div className="head"><h2 className="h2">Books, podcasts and video</h2></div>
-          <div className="books">
-            <div className="book">
-              <div className="cover">
-                <small>Schazeril Consulting</small>
-                <div>
-                  <div className="bar"></div>
-                  <b style={{ display: "block", marginTop: "10px" }}>Enough Change</b>
-                </div>
-              </div>
-              <div>
-                <div className="caps" style={{ color: "var(--gold)" }}>Book</div>
-                <h3>Enough Change</h3>
-                <p>
-                  An SC publication on organisational change. Synopsis and cover to be supplied by SC.
-                </p>
-                <Link className="arrow-link" href="/ideas#books">Learn more</Link>
-              </div>
-            </div>
-            <div className="book">
-              <div className="cover alt">
-                <small>Schazeril Consulting</small>
-                <div>
-                  <div className="bar"></div>
-                  <b style={{ display: "block", marginTop: "10px" }}>What Change?</b>
-                </div>
-              </div>
-              <div>
-                <div className="caps" style={{ color: "var(--gold)" }}>Book</div>
-                <h3>What Change?</h3>
-                <p>
-                  An SC publication on organisational change. Synopsis and cover to be supplied by SC.
-                </p>
-                <Link className="arrow-link" href="/ideas#books">Learn more</Link>
-              </div>
-            </div>
-            <div className="media">
-              <div className="play">▶</div>
-              <div className="caps">Podcasts and video<span className="sample">Sample</span></div>
-              <h3>Conversations on scaling without chaos</h3>
-              <p>Short-form videos and podcast episodes from SC and its Executive Dialogues.</p>
-              <div style={{ marginTop: "20px" }}><Link className="btn btn-light btn-sm" href="/ideas">Watch and listen</Link></div>
-            </div>
-          </div>
+          <BooksAndPodcasts />
         </div>
       </section>
       <section className="section">
@@ -333,10 +293,10 @@ export default async function HomePage() {
             <div className="caps">Experience</div>
             <h2 className="h2" style={{ marginTop: "14px" }}>Led by a practitioner who ran the system.</h2>
             <p className="copy">
-              SC is led by Schazeril Shamsuddin, who spent more than two decades inside large organisations making transformation hold, most recently as Head of the Transformation Office at Petronas Chemicals Group.
+              SC is led by Schazeril Shamsuddin, who spent more than two decades inside large organizations making transformation hold, most recently as Head of the Transformation Office at Petronas Chemicals Group.
             </p>
             <p className="copy">
-              Every engagement is shaped by that operating reality: strategic thinking grounded in how organisations actually work.
+              Every engagement is shaped by that operating reality: strategic thinking grounded in how organizations actually work.
             </p>
             <div className="btns"><Link className="arrow-link" href="/about#founder">Meet the founder</Link></div>
           </div>
@@ -352,26 +312,17 @@ export default async function HomePage() {
         </div>
         <div className="wrap">
           <div className="stats">
-            <div><b>22</b><span>Years leading organisational transformation</span></div>
+            <div><b>22</b><span>Years leading organizational transformation</span></div>
             <div><b>14</b><span>Years at Petronas Chemicals Group</span></div>
             <div>
               <b>3</b>
-              <span>Core offerings to strengthen how your organisation works</span>
+              <span>Core offerings to strengthen how your organization works</span>
             </div>
             <div><b>20</b><span>Part Scaling Without Chaos leadership series</span></div>
           </div>
         </div>
       </section>
-      <section className="closing">
-        <div className="wrap">
-          <div>
-            <h2>Ready to scale without chaos?</h2>
-            <p>Start a conversation with SC about where your organisation is today.</p>
-          </div>
-          {' '}
-          <Link className="btn btn-light" href="/contact">Talk to SC</Link>
-        </div>
-      </section>
+      <Closing />
     </>
   )
 }

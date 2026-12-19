@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }],
   },
+  // Pages from the V2 demo that are not part of phase 1 (SOW-2026-0001 v2.1).
+  async redirects() {
+    return [
+      { source: '/situation-growth', destination: '/transform#o1', permanent: false },
+      { source: '/situation-performance', destination: '/diagnosis', permanent: false },
+      { source: '/situation-transformation', destination: '/transform#o2', permanent: false },
+      { source: '/situation-decisions', destination: '/transform#o3', permanent: false },
+      { source: '/programme-transformation-orchestration-lab', destination: '/transform#programs', permanent: false },
+      { source: '/how-we-help', destination: '/transform', permanent: false },
+      { source: '/books', destination: '/ideas/books', permanent: false },
+      { source: '/podcasts', destination: '/ideas/podcasts', permanent: false },
+      { source: '/insights', destination: '/ideas', permanent: false },
+    ]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

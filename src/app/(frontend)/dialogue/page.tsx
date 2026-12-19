@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Closing } from '@/components/Closing'
 import { getPageCopy, pageMetadata } from '@/lib/content'
 
 // Ported from legacy/v2/dialogue.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
@@ -52,14 +53,14 @@ export default async function DialoguePage() {
               A leadership conversation on why growth so often outpaces the operating model, and what it takes to scale with clarity and control.
             </p>
             <p className="lead">
-              These are conversations, not training sessions. Leaders leave with sharper questions and a clearer view of their own organisation.
+              These are conversations, not training sessions. Leaders leave with sharper questions and a clearer view of their own organization.
             </p>
             <div className="btns">
               <Link className="btn btn-navy" href="/contact?topic=Dialogue">Register interest</Link>
             </div>
           </div>
           <div className="slot" style={{ minHeight: "420px" }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <rect x="3" y="6" width={18} height={14} rx="2"></rect>
               <circle cx="12" cy="13" r="3.5"></circle>
               <path d="M8 6l1.5-2h5L16 6"></path>
@@ -76,7 +77,7 @@ export default async function DialoguePage() {
             <div className="box">
               <div className="caps">Public</div>
               <h3>Open Executive Dialogues</h3>
-              <p>Sessions for leaders from different organisations to exchange perspectives.</p>
+              <p>Sessions for leaders from different organizations to exchange perspectives.</p>
             </div>
             <div className="box">
               <div className="caps">Private</div>
@@ -86,7 +87,7 @@ export default async function DialoguePage() {
             <div className="box">
               <div className="caps">Partner</div>
               <h3>Hosted conversations</h3>
-              <p>Dialogues delivered with industry bodies and partner organisations.</p>
+              <p>Dialogues delivered with industry bodies and partner organizations.</p>
             </div>
           </div>
         </div>
@@ -118,9 +119,9 @@ export default async function DialoguePage() {
                   Private Executive Dialogue for leadership teams
                   <span className="sample">Sample</span>
                 </h3>
-                <p>Tailored to one organisation's growth or transformation agenda.</p>
+                <p>Tailored to one organization's growth or transformation agenda.</p>
               </div>
-              <Link className="btn btn-line btn-sm" href="/contact?topic=Dialogue">Enquire</Link>
+              <Link className="btn btn-line btn-sm" href="/contact?topic=Dialogue">Inquire</Link>
             </div>
           </div>
         </div>
@@ -133,7 +134,7 @@ export default async function DialoguePage() {
           </div>
           <div className="boxes">
             <div className="slot">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <rect x="3" y="6" width={18} height={14} rx="2"></rect>
                 <circle cx="12" cy="13" r="3.5"></circle>
                 <path d="M8 6l1.5-2h5L16 6"></path>
@@ -142,7 +143,7 @@ export default async function DialoguePage() {
               <small>Photo to be supplied by SC</small>
             </div>
             <div className="slot">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <rect x="3" y="6" width={18} height={14} rx="2"></rect>
                 <circle cx="12" cy="13" r="3.5"></circle>
                 <path d="M8 6l1.5-2h5L16 6"></path>
@@ -151,7 +152,7 @@ export default async function DialoguePage() {
               <small>Photo to be supplied by SC</small>
             </div>
             <div className="slot">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <rect x="3" y="6" width={18} height={14} rx="2"></rect>
                 <circle cx="12" cy="13" r="3.5"></circle>
                 <path d="M8 6l1.5-2h5L16 6"></path>
@@ -161,22 +162,13 @@ export default async function DialoguePage() {
             </div>
           </div>
           <p className="note" style={{ marginTop: "24px" }}>
-            Executive Dialogues are leadership conversations. Structured capability-development programmes sit under{' '}
-            <Link href="/transform#programmes">Transform</Link>
+            Executive Dialogues are leadership conversations. Structured capability-development programs sit under{' '}
+            <Link href="/transform#programs">Transform</Link>
             .
           </p>
         </div>
       </section>
-      <section className="closing">
-        <div className="wrap">
-          <div>
-            <h2>Ready to scale without chaos?</h2>
-            <p>Start a conversation with SC about where your organisation is today.</p>
-          </div>
-          {' '}
-          <Link className="btn btn-light" href="/contact">Talk to SC</Link>
-        </div>
-      </section>
+      <Closing />
     </>
   )
 }

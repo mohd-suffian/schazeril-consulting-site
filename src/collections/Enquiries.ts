@@ -4,10 +4,12 @@ import type { CollectionConfig } from 'payload'
 // (the site's server action writes with overrideAccess after validation).
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
+  labels: { singular: 'Inquiry', plural: 'Inquiries' },
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'company', 'interest', 'createdAt', 'handled'],
-    description: 'Messages sent from the Talk to SC form.',
+    group: 'Inquiries',
+    description: 'Messages sent from the Start a Conversation form.',
   },
   defaultSort: '-createdAt',
   access: {

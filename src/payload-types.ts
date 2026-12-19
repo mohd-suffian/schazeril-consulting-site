@@ -67,10 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    'page-copy': PageCopy;
     insights: Insight;
-    enquiries: Enquiry;
+    books: Book;
+    podcasts: Podcast;
+    'page-copy': PageCopy;
     media: Media;
+    enquiries: Enquiry;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -79,10 +81,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    'page-copy': PageCopySelect<false> | PageCopySelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
-    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    books: BooksSelect<false> | BooksSelect<true>;
+    podcasts: PodcastsSelect<false> | PodcastsSelect<true>;
+    'page-copy': PageCopySelect<false> | PageCopySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -128,6 +132,151 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Executive Insights and other articles. Newest first on the Ideas page. Tick "Show on home page" for up to three.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights".
+ */
+export interface Insight {
+  id: number;
+  title: string;
+  /**
+   * One or two sentences shown on the card.
+   */
+  summary: string;
+  /**
+   * The full article. Leave empty for a card that links to an outside page (LinkedIn, YouTube) instead.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional image at the top of the article.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Used when there is no article body, for example the LinkedIn post.
+   */
+  externalUrl?: string | null;
+  /**
+   * Web address of this item. Filled from the title if left empty.
+   */
+  slug?: string | null;
+  publishedDate: string;
+  category: 'ei' | 'oi' | 'ar' | 'pv' | 'fw';
+  /**
+   * Small heading on the card. Empty uses the category name.
+   */
+  label?: string | null;
+  /**
+   * Card footer, for example "Article" or "8 min read".
+   */
+  format?: string | null;
+  /**
+   * Large first card on the Ideas page.
+   */
+  featured?: boolean | null;
+  showOnHome?: boolean | null;
+  /**
+   * Marks placeholder content with a Sample tag.
+   */
+  sample?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Images (book covers, article images) and PDFs (the Executive Advisory one-pager).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * What the image shows, for screen readers and search engines. For a PDF, its title.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Books on the Books page. Purchase links go to existing sales channels.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "books".
+ */
+export interface Book {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  /**
+   * Front cover image. Without one, a simple designed cover is shown.
+   */
+  cover?: (number | null) | Media;
+  synopsis: string;
+  purchaseLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Web address of this item. Filled from the title if left empty.
+   */
+  slug?: string | null;
+  /**
+   * Lower numbers show first.
+   */
+  order?: number | null;
+  /**
+   * Marks placeholder content with a Sample tag.
+   */
+  sample?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Paste a YouTube link. Newest first on the Video Podcasts page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "podcasts".
+ */
+export interface Podcast {
+  id: number;
+  title: string;
+  youtubeUrl: string;
+  description?: string | null;
+  publishedDate: string;
+  showOnHome?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Edit the page title, search description and top banner text of a page. Leave a field empty to keep the built-in text.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -136,21 +285,19 @@ export interface UserAuthOperations {
 export interface PageCopy {
   id: number;
   page:
-    | 'about'
-    | 'confidentiality'
-    | 'contact'
+    | 'home'
+    | 'ideas'
+    | 'books'
+    | 'podcasts'
     | 'diagnosis'
     | 'dialogue'
-    | 'ideas'
-    | 'home'
+    | 'transform'
+    | 'about'
+    | 'founder'
+    | 'contact'
     | 'privacy'
-    | 'programme-transformation-orchestration-lab'
-    | 'situation-decisions'
-    | 'situation-growth'
-    | 'situation-performance'
-    | 'situation-transformation'
-    | 'terms'
-    | 'transform';
+    | 'confidentiality'
+    | 'terms';
   /**
    * Browser tab and Google title.
    */
@@ -167,47 +314,7 @@ export interface PageCopy {
   createdAt: string;
 }
 /**
- * Cards on the Ideas page. Tick "Show on home page" for the three cards on the home page.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "insights".
- */
-export interface Insight {
-  id: number;
-  title: string;
-  summary: string;
-  category: 'ei' | 'oi' | 'ar' | 'pv' | 'fw';
-  /**
-   * Small heading on the card, for example "Executive Insight" or "SC | Outside-In".
-   */
-  label: string;
-  /**
-   * Footer text on the card, for example "Article" or "Episode".
-   */
-  format?: string | null;
-  /**
-   * Link to LinkedIn, YouTube or a podcast. Empty links to the Ideas page.
-   */
-  externalUrl?: string | null;
-  published?: boolean | null;
-  /**
-   * Large first card on the Ideas page.
-   */
-  featured?: boolean | null;
-  showOnHome?: boolean | null;
-  /**
-   * Marks placeholder content with a Sample tag.
-   */
-  sample?: boolean | null;
-  /**
-   * Lower numbers show first.
-   */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Messages sent from the Talk to SC form.
+ * Messages sent from the Start a Conversation form.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
@@ -227,25 +334,6 @@ export interface Enquiry {
   notes?: string | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -299,20 +387,28 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'page-copy';
-        value: number | PageCopy;
-      } | null)
-    | ({
         relationTo: 'insights';
         value: number | Insight;
       } | null)
     | ({
-        relationTo: 'enquiries';
-        value: number | Enquiry;
+        relationTo: 'books';
+        value: number | Book;
+      } | null)
+    | ({
+        relationTo: 'podcasts';
+        value: number | Podcast;
+      } | null)
+    | ({
+        relationTo: 'page-copy';
+        value: number | PageCopy;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
       } | null)
     | ({
         relationTo: 'users';
@@ -362,6 +458,65 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights_select".
+ */
+export interface InsightsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  body?: T;
+  cover?: T;
+  externalUrl?: T;
+  slug?: T;
+  publishedDate?: T;
+  category?: T;
+  label?: T;
+  format?: T;
+  featured?: T;
+  showOnHome?: T;
+  sample?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "books_select".
+ */
+export interface BooksSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  cover?: T;
+  synopsis?: T;
+  purchaseLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  slug?: T;
+  order?: T;
+  sample?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "podcasts_select".
+ */
+export interface PodcastsSelect<T extends boolean = true> {
+  title?: T;
+  youtubeUrl?: T;
+  description?: T;
+  publishedDate?: T;
+  showOnHome?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "page-copy_select".
  */
 export interface PageCopySelect<T extends boolean = true> {
@@ -372,41 +527,6 @@ export interface PageCopySelect<T extends boolean = true> {
   heroTitle?: T;
   heroTitleEm?: T;
   heroLead?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "insights_select".
- */
-export interface InsightsSelect<T extends boolean = true> {
-  title?: T;
-  summary?: T;
-  category?: T;
-  label?: T;
-  format?: T;
-  externalUrl?: T;
-  published?: T;
-  featured?: T;
-  showOnHome?: T;
-  sample?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enquiries_select".
- */
-export interface EnquiriesSelect<T extends boolean = true> {
-  name?: T;
-  jobTitle?: T;
-  email?: T;
-  company?: T;
-  interest?: T;
-  message?: T;
-  handled?: T;
-  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -427,6 +547,22 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  name?: T;
+  jobTitle?: T;
+  email?: T;
+  company?: T;
+  interest?: T;
+  message?: T;
+  handled?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -493,7 +629,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Used in the footer, the contact page and the legal pages. Leave a field empty to keep the built-in value.
+ * Contact details, the one-pager PDF and analytics. Used in the footer, the contact page and the legal pages. Leave a field empty to keep the built-in value.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -508,7 +644,16 @@ export interface SiteSetting {
   linkedinCompany?: string | null;
   linkedinFounder?: string | null;
   footerTagline?: string | null;
+  /**
+   * Download on the How We Help page. Upload a new PDF to replace it.
+   */
+  advisoryOnePager?: (number | null) | Media;
+  /**
+   * From SC's Google Analytics property. Leave empty to turn analytics off.
+   */
+  gaMeasurementId?: string | null;
   starterContentLoaded?: boolean | null;
+  starterContentVersion?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -525,7 +670,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   linkedinCompany?: T;
   linkedinFounder?: T;
   footerTagline?: T;
+  advisoryOnePager?: T;
+  gaMeasurementId?: T;
   starterContentLoaded?: T;
+  starterContentVersion?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -37,7 +37,7 @@ export default async function ConfidentialityPage() {
             </div>
             <div className="kp">
               <h3>Diagnostic data protected</h3>
-              <p>OED inputs and reports are used only for your organisation.</p>
+              <p>OED inputs and reports are used only for your organization.</p>
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default async function ConfidentialityPage() {
                 <div className="t">
                   <b>Confidential information</b>
                   <span>
-                    All business, financial, strategic, organisational and personal information shared by either party
+                    All business, financial, strategic, organizational and personal information shared by either party
                   </span>
                 </div>
                 <div className="t">
@@ -80,7 +80,7 @@ export default async function ConfidentialityPage() {
                 <div className="t">
                   <b>Non-disclosure</b>
                   <span>
-                    No disclosure to third parties, except advisers bound by confidentiality or where the law requires
+                    No disclosure to third parties, except advisors bound by confidentiality or where the law requires
                   </span>
                 </div>
                 <div className="t">
@@ -96,13 +96,13 @@ export default async function ConfidentialityPage() {
             <section id="s3">
               <h2><span>03</span>Diagnostic data</h2>
               <p>
-                Information submitted for the Organisational Effectiveness Diagnosis is used only to prepare your organisation's diagnosis and report. Where SC uses aggregated insights for research, they are anonymised so no organisation or individual can be identified.
+                Information submitted for the Organizational Effectiveness Diagnosis is used only to prepare your organization's diagnosis and report. Where SC uses aggregated insights for research, they are anonymized so no organization or individual can be identified.
               </p>
             </section>
             <section id="s4">
               <h2><span>04</span>Dialogues</h2>
               <p>
-                Executive Dialogues run on the principle that what is said in the room stays in the room. Private sessions are never discussed outside the client organisation.
+                Executive Dialogues run on the principle that what is said in the room stays in the room. Private sessions are never discussed outside the client organization.
               </p>
             </section>
             <section id="s5">
@@ -111,7 +111,7 @@ export default async function ConfidentialityPage() {
                 We do not name clients, publish case studies or use client logos without written permission.
               </p>
               <p className="fine">
-                This page summarises our approach. It is not itself a contract. Binding obligations are set out in a signed NDA or engagement agreement.
+                This page summarizes our approach. It is not itself a contract. Binding obligations are set out in a signed NDA or engagement agreement.
               </p>
             </section>
             <div className="help">

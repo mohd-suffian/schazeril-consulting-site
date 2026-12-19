@@ -28,6 +28,9 @@ export default async function ContactPage() {
         <div className="wrap contact-grid">
           <div>
             <h2 className="h2" style={{ fontSize: "34px", marginBottom: "28px" }}>Speak with SC directly.</h2>
+            {s.email ? (
+              <div className="cline"><b>Email</b><a href={`mailto:${s.email}`}>{s.email}</a></div>
+            ) : null}
             <div className="cline"><b>Phone</b><a href={`tel:${s.phoneE164}`}>{s.phoneDisplay}</a></div>
             <div className="cline">
               <b>WhatsApp</b>
@@ -35,9 +38,9 @@ export default async function ContactPage() {
             </div>
             <div className="cline">
               <b>LinkedIn</b>
-              <a href={s.linkedinCompany} target="_blank" rel="noopener">Schazeril Consulting</a>
+              <a href={s.linkedinCompany} target="_blank" rel="noopener">SCHAZERIL CONSULTING</a>
             </div>
-            <div className="cline"><b>Office</b><span>Kuala Lumpur, Malaysia</span></div>
+            <div className="cline"><b>Office</b><span>{s.office}</span></div>
           </div>
           <div className="form-card">
             <ContactForm />

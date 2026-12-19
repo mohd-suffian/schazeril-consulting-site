@@ -26,11 +26,11 @@ export default async function PrivacyPage() {
           <div className="keypoints">
             <div className="kp">
               <h3>We collect only what we need</h3>
-              <p>Contact and enquiry details, to respond to you and serve you.</p>
+              <p>Contact and inquiry details, to respond to you and serve you.</p>
             </div>
             <div className="kp">
               <h3>We never sell your data</h3>
-              <p>No third-party marketing. Shared only with trusted providers and advisers.</p>
+              <p>No third-party marketing. Shared only with trusted providers and advisors.</p>
             </div>
             <div className="kp">
               <h3>You stay in control</h3>
@@ -70,12 +70,12 @@ export default async function PrivacyPage() {
                   <span>Name, job title, company, work email and phone number</span>
                 </div>
                 <div className="t">
-                  <b>Enquiry details</b>
-                  <span>What you tell us about your organisation and the support you need</span>
+                  <b>Inquiry details</b>
+                  <span>What you tell us about your organization and the support you need</span>
                 </div>
                 <div className="t">
                   <b>Registrations</b>
-                  <span>Details you provide when registering for a Dialogue, programme or diagnosis</span>
+                  <span>Details you provide when registering for a Dialogue, program or diagnosis</span>
                 </div>
                 <div className="t">
                   <b>Engagement records</b>
@@ -86,8 +86,8 @@ export default async function PrivacyPage() {
             <section id="s3">
               <h2><span>03</span>How we use it</h2>
               <ul className="chev">
-                <li>To respond to enquiries and arrange conversations</li>
-                <li>To deliver our advisory services, Dialogues, programmes and diagnostics</li>
+                <li>To respond to inquiries and arrange conversations</li>
+                <li>To deliver our advisory services, Dialogues, programs and diagnostics</li>
                 <li>To manage our client relationship, including proposals, agreements and invoicing</li>
                 <li>To meet our legal and regulatory obligations</li>
               </ul>
@@ -101,7 +101,7 @@ export default async function PrivacyPage() {
                   <span>Who help us run this website, registrations, payments and communications</span>
                 </div>
                 <div className="t">
-                  <b>Professional advisers</b>
+                  <b>Professional advisors</b>
                   <span>Such as lawyers and auditors, under a duty of confidentiality</span>
                 </div>
                 <div className="t"><b>Authorities</b><span>Only where the law requires it</span></div>
@@ -116,13 +116,13 @@ export default async function PrivacyPage() {
             <section id="s6">
               <h2><span>06</span>Cookies and analytics</h2>
               <p>
-                This website uses analytics to understand which pages are useful. It does not use advertising cookies. Your browser also loads fonts from Google Fonts.
+                This website uses analytics to understand which pages are useful. It does not use advertising cookies. Your browser also loads fonts from Google Fonts. Video podcasts are embedded from YouTube in privacy-enhanced mode, so YouTube sets cookies only when you play a video.
               </p>
             </section>
             <section id="s7">
               <h2><span>07</span>Retention and security</h2>
               <p>
-                We keep personal data only as long as needed, or as the law requires, then securely delete or anonymise it. If a personal data breach occurs, we will act promptly and notify the Personal Data Protection Commissioner and affected individuals where the PDPA requires.
+                We keep personal data only as long as needed, or as the law requires, then securely delete or anonymize it. If a personal data breach occurs, we will act promptly and notify the Personal Data Protection Commissioner and affected individuals where the PDPA requires.
               </p>
             </section>
             <section id="s8">
@@ -138,7 +138,7 @@ export default async function PrivacyPage() {
                 </div>
                 <div className="t">
                   <b>Data portability</b>
-                  <span>Ask us to transmit your data to another organisation, where this applies</span>
+                  <span>Ask us to transmit your data to another organization, where this applies</span>
                 </div>
               </div>
             </section>

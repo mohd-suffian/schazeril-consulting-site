@@ -10,9 +10,11 @@ import { Media } from './collections/Media'
 import { PageCopy } from './collections/PageCopy'
 import { Insights } from './collections/Insights'
 import { Enquiries } from './collections/Enquiries'
+import { Books } from './collections/Books'
+import { Podcasts } from './collections/Podcasts'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
-import { seedOnFirstStart } from './seed/insights'
+import { seedOnFirstStart } from './seed/starter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -25,10 +27,10 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' | Schazeril Consulting CMS' },
+    meta: { titleSuffix: ' | SCHAZERIL CONSULTING CMS' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [PageCopy, Insights, Enquiries, Media, Users],
+  collections: [Insights, Books, Podcasts, PageCopy, Media, Enquiries, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'build-only-placeholder',

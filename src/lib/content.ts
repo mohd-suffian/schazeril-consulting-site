@@ -5,6 +5,7 @@ import { cache } from 'react'
 
 import { pageDefaults, type PageKey, type PageDefaults } from '@/content/page-defaults'
 import { SETTINGS_DEFAULTS, type Settings } from '@/globals/SiteSettings'
+import type { Book, Insight, Media, Podcast } from '@/payload-types'
 
 export const payloadClient = cache(() => getPayload({ config }))
 
@@ -36,27 +37,77 @@ export async function pageMetadata(key: PageKey): Promise<Metadata> {
   return { title: copy.metaTitle, description: copy.metaDescription }
 }
 
-export type InsightCard = {
-  id: number | string
-  title: string
-  summary: string
-  category: string
-  label: string
-  format?: string | null
-  externalUrl?: string | null
-  featured?: boolean | null
-  sample?: boolean | null
-}
+// Public reads run without a user, so collection access rules return published items only.
+const PUBLIC = { overrideAccess: false } as const
+
+export type InsightCard = Pick<
+  Insight,
+  'id' | 'title' | 'summary' | 'category' | 'label' | 'format' | 'externalUrl' | 'featured' | 'sample' | 'slug' | 'publishedDate'
+> & { hasBody: boolean }
+
+// True when the rich text body has any text in it.
+export const hasBody = (body: Insight['body']): boolean => Boolean(body && JSON.stringify(body.root).match(/"text":"[^"]*\S/))
 
 export const getInsights = cache(async ({ homeOnly = false } = {}): Promise<InsightCard[]> => {
   const payload = await payloadClient()
   const res = await payload.find({
     collection: 'insights',
-    where: homeOnly ? { and: [{ published: { equals: true } }, { showOnHome: { equals: true } }] } : { published: { equals: true } },
-    sort: 'order',
+    where: homeOnly ? { showOnHome: { equals: true } } : {},
+    sort: homeOnly ? ['-publishedDate'] : ['-featured', '-publishedDate'],
     limit: homeOnly ? 3 : 100,
     depth: 0,
-    overrideAccess: false,
+    ...PUBLIC,
   })
-  return res.docs as InsightCard[]
+  return res.docs.map((d) => ({
+    id: d.id,
+    title: d.title,
+    summary: d.summary,
+    category: d.category,
+    label: d.label,
+    format: d.format,
+    externalUrl: d.externalUrl,
+    featured: d.featured,
+    sample: d.sample,
+    slug: d.slug,
+    publishedDate: d.publishedDate,
+    hasBody: hasBody(d.body),
+  }))
+})
+
+export const getInsight = cache(async (slug: string): Promise<Insight | null> => {
+  const payload = await payloadClient()
+  const res = await payload.find({ collection: 'insights', where: { slug: { equals: slug } }, limit: 1, depth: 1, ...PUBLIC })
+  return res.docs[0] ?? null
+})
+
+export const getBooks = cache(async (): Promise<Book[]> => {
+  const payload = await payloadClient()
+  const res = await payload.find({ collection: 'books', sort: 'order', limit: 20, depth: 1, ...PUBLIC })
+  return res.docs
+})
+
+export const getPodcasts = cache(async ({ homeOnly = false } = {}): Promise<Podcast[]> => {
+  const payload = await payloadClient()
+  const res = await payload.find({
+    collection: 'podcasts',
+    where: homeOnly ? { showOnHome: { equals: true } } : {},
+    sort: '-publishedDate',
+    limit: homeOnly ? 2 : 100,
+    depth: 0,
+    ...PUBLIC,
+  })
+  return res.docs
+})
+
+export function mediaOf(value: number | Media | null | undefined): Media | null {
+  return value && typeof value === 'object' ? value : null
+}
+
+export const getOnePager = cache(async (): Promise<{ url: string; size: string | null } | null> => {
+  const payload = await payloadClient()
+  const doc = await payload.findGlobal({ slug: 'site-settings', depth: 1 })
+  const file = mediaOf(doc.advisoryOnePager)
+  if (!file?.url) return null
+  const size = file.filesize ? `${Math.max(1, Math.round(file.filesize / 1024))} KB` : null
+  return { url: file.url, size }
 })

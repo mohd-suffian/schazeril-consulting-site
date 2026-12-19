@@ -1,9 +1,9 @@
-// Manual seed for local development: pnpm seed. Staging and production load the cards on first start.
+// Manual seed for local development: pnpm seed. Staging and production load starter content on first start.
 import config from '@payload-config'
 import { getPayload } from 'payload'
-import { seedInsights } from './insights'
+import { seedStarter } from './starter'
 
 const payload = await getPayload({ config })
-const created = await seedInsights(payload)
-payload.logger.info(`Seed: ${created} insight cards created`)
+const log = await seedStarter(payload, 0)
+payload.logger.info(`Seed: ${log.join('; ')}`)
 process.exit(0)

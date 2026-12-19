@@ -1,21 +1,21 @@
 // Smoke test against a running site. Usage: BASE_URL=http://localhost:3000 node scripts/smoke.mjs
 const BASE = process.env.BASE_URL || 'http://localhost:3000'
 const checks = [
-  ['/', 'Scaling'],
-  ['/ideas', 'How SC'],
+  ['/', 'Building Organizations'],
+  ['/ideas', 'Executive Insights'],
+  ['/ideas/books', 'Enough Change'],
+  ['/ideas/books/enough-change', 'book-modal'],
+  ['/ideas/podcasts', 'Video Podcasts'],
   ['/diagnosis', 'Diagnosis'],
   ['/dialogue', 'Dialogue'],
-  ['/transform', 'Transform'],
-  ['/about', 'Founder'],
-  ['/contact', 'Send enquiry'],
+  ['/transform', 'Three ways to strengthen'],
+  ['/about', 'Three core offerings'],
+  ['/founder', 'Schazeril Shamsuddin'],
+  ['/contact', 'Send inquiry'],
   ['/privacy', 'Privacy Policy'],
   ['/confidentiality', 'Confidentiality'],
   ['/terms', 'Terms'],
-  ['/programme-transformation-orchestration-lab', 'Orchestration'],
-  ['/situation-growth', 'Growth'],
-  ['/situation-performance', 'Performance'],
-  ['/situation-transformation', 'Transformation'],
-  ['/situation-decisions', 'decisions'],
+  ['/situation-growth', 'Three ways to strengthen'],
   ['/admin/login', null],
 ]
 let failed = 0

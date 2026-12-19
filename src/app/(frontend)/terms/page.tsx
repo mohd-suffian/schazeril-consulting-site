@@ -72,13 +72,13 @@ export default async function TermsPage() {
             <section id="s3">
               <h2><span>03</span>No professional advice</h2>
               <p>
-                Content on this website is general information, not professional advice for your organisation. Advice is provided only through a formal engagement with SC.
+                Content on this website is general information, not professional advice for your organization. Advice is provided only through a formal engagement with SC.
               </p>
             </section>
             <section id="s4">
               <h2><span>04</span>Registrations and payments</h2>
               <p>
-                Specific terms for Dialogues, programmes and the OED, including fees, cancellations and refunds, are provided at the point of registration.
+                Specific terms for Dialogues, programs and the OED, including fees, cancellations and refunds, are provided at the point of registration.
               </p>
             </section>
             <section id="s5">

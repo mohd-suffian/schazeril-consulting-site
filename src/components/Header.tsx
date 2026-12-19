@@ -23,14 +23,14 @@ export function Header() {
   // The mobile menu is open only for the page it was opened on, so it closes on navigation.
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname
-  const active = activeByRoute[pathname] ?? null
+  const active = activeByRoute[pathname] ?? (pathname.startsWith('/ideas/') ? '/ideas' : pathname === '/' ? '/' : null)
 
   return (
     <header className="site-header">
       <div className="wrap">
         <Link className="brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/logo.png" alt="Schazeril Consulting" width={51} height={46} />
+          <img src="/assets/img/logo-h-navy.png" alt="SCHAZERIL CONSULTING" width={153} height={46} />
         </Link>
         <ul className={open ? 'menu open' : 'menu'} id="menu">
           {NAV.map((item) => (
@@ -42,7 +42,7 @@ export function Header() {
           ))}
         </ul>
         <Link className="btn btn-navy btn-sm" href="/contact">
-          Talk to SC
+          Start a Conversation
         </Link>
         <button className="toggle" aria-label="Open menu" aria-controls="menu" aria-expanded={open} onClick={() => setOpenOn(open ? null : pathname)}>
           &#9776;
