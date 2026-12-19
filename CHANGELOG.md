@@ -17,6 +17,8 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Founder page, About and Home founder card aligned with SC's Corporate Profile 2026: career dates and titles at PETRONAS
   Chemicals Group Berhad, key impact figures, core expertise, education (MPhil in progress, BSc Electrical Engineering),
   honors and HRD Corp accreditation; quote taken from SC's own profile text; office address on the Contact page.
+- Legal pages: SCHAZERIL CONSULTING PLT in capitals, full office address in the Privacy Policy, email in contact lines,
+  registrations and payments marked as not yet offered, last updated 19 Dec 2026. Drafts v0.1 sent for adviser review.
 - Logo: header and footer lockups rebuilt from SC's own file (15 Nov) in SC's navy #11305F, with more space between mark and
   name for small sizes; header logo enlarged from 46px to 56px (44px on mobile). The coming soon page is unchanged.
 

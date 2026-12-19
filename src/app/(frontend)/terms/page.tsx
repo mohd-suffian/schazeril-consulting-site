@@ -20,7 +20,7 @@ export default async function TermsPage() {
           <h1 className="h1" style={{ fontSize: "clamp(38px,4.4vw,60px)" }}>{copy.heroTitle}</h1>
           <p className="lead">{copy.heroLead}</p>
           <div className="chips">
-            <span className="chip">Last updated: 15 November 2026</span>
+            <span className="chip">Last updated: 19 December 2026</span>
             <span className="chip">Applies to: this website</span>
           </div>
           <div className="keypoints">
@@ -63,7 +63,7 @@ export default async function TermsPage() {
             <section id="s2">
               <h2><span>02</span>Intellectual property and copyright</h2>
               <p>
-                All content on this website, including text, frameworks, diagrams, publications, Executive Insights, videos and the High-Performance EXOSYSTEM™ and Scaling Without Chaos names, is owned by or licensed to Schazeril Consulting PLT and protected by copyright and other laws.
+                All content on this website, including text, frameworks, diagrams, publications, Executive Insights, videos and the High-Performance EXOSYSTEM™ and Scaling Without Chaos names, is owned by or licensed to SCHAZERIL CONSULTING PLT and protected by copyright and other laws.
               </p>
               <p>
                 You may view and share links to this content for personal, non-commercial use. You may not copy, adapt, republish or use it commercially, including in training or consulting materials, without SC's written permission.
@@ -100,7 +100,7 @@ export default async function TermsPage() {
             <div className="help">
               <div>
                 <h3>Questions about this page?</h3>
-                <p>Call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
+                <p>Email {s.email}, call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
               </div>
               <Link className="btn btn-navy btn-sm" href="/contact">Contact us</Link>
             </div>

@@ -23,7 +23,7 @@ export default async function ConfidentialityPage() {
           <h1 className="h1" style={{ fontSize: "clamp(38px,4.4vw,60px)" }}>{copy.heroTitle}</h1>
           <p className="lead">{copy.heroLead}</p>
           <div className="chips">
-            <span className="chip">Last updated: 15 November 2026</span>
+            <span className="chip">Last updated: 19 December 2026</span>
             <span className="chip">Applies to: all conversations, diagnostics and engagements</span>
           </div>
           <div className="keypoints">
@@ -117,7 +117,7 @@ export default async function ConfidentialityPage() {
             <div className="help">
               <div>
                 <h3>Questions about this page?</h3>
-                <p>Call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
+                <p>Email {s.email}, call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
               </div>
               <Link className="btn btn-navy btn-sm" href="/contact">Contact us</Link>
             </div>

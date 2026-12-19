@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
           <h1 className="h1" style={{ fontSize: "clamp(38px,4.4vw,60px)" }}>{copy.heroTitle}</h1>
           <p className="lead">{copy.heroLead}</p>
           <div className="chips">
-            <span className="chip">Last updated: 15 November 2026</span>
+            <span className="chip">Last updated: 19 December 2026</span>
             <span className="chip">Applies to: this website and our services</span>
           </div>
           <div className="keypoints">
@@ -59,7 +59,7 @@ export default async function PrivacyPage() {
             <section id="s1">
               <h2><span>01</span>Who we are</h2>
               <p>
-                This policy is issued by Schazeril Consulting PLT, Kuala Lumpur, in line with the Personal Data Protection Act 2010 of Malaysia, as amended by the Personal Data Protection (Amendment) Act 2024 (together, the PDPA).
+                This policy is issued by SCHAZERIL CONSULTING PLT, {s.office}, in line with the Personal Data Protection Act 2010 of Malaysia, as amended by the Personal Data Protection (Amendment) Act 2024 (together, the PDPA).
               </p>
             </section>
             <section id="s2">
@@ -75,7 +75,7 @@ export default async function PrivacyPage() {
                 </div>
                 <div className="t">
                   <b>Registrations</b>
-                  <span>Details you provide when registering for a Dialogue, program or diagnosis</span>
+                  <span>Details you provide when registering for a Dialogue, program or diagnosis, once registration is offered</span>
                 </div>
                 <div className="t">
                   <b>Engagement records</b>
@@ -98,7 +98,7 @@ export default async function PrivacyPage() {
               <div className="terms">
                 <div className="t">
                   <b>Service providers</b>
-                  <span>Who help us run this website, registrations, payments and communications</span>
+                  <span>Who help us run this website and our communications, and, once offered, registrations and payments</span>
                 </div>
                 <div className="t">
                   <b>Professional advisors</b>
@@ -145,7 +145,8 @@ export default async function PrivacyPage() {
             <section id="s9">
               <h2><span>09</span>Contact us</h2>
               <p>
-                For any request about your personal data, call or WhatsApp{' '}
+                For any request about your personal data, email{' '}
+                <a href={`mailto:${s.email}`}>{s.email}</a>, call or WhatsApp{' '}
                 <a href={`tel:${s.phoneE164}`}>{s.phoneDisplay}</a>
                 , or use our{' '}
                 <Link href="/contact">contact page</Link>
@@ -155,7 +156,7 @@ export default async function PrivacyPage() {
             <div className="help">
               <div>
                 <h3>Questions about this page?</h3>
-                <p>Call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
+                <p>Email {s.email}, call or WhatsApp {s.phoneDisplay}, or send us a message.</p>
               </div>
               <Link className="btn btn-navy btn-sm" href="/contact">Contact us</Link>
             </div>
