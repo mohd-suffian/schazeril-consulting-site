@@ -98,12 +98,12 @@ export const pageDefaults = {
   founder: {
     route: '/founder',
     metaTitle: `Founder: Schazeril Shamsuddin | ${BRAND}`,
-    metaDescription: 'Schazeril Shamsuddin, Managing Partner and Principal Consultant of SCHAZERIL CONSULTING PLT.',
+    metaDescription: 'Schazeril Shamsuddin, Founder and Principal Consultant of SCHAZERIL CONSULTING PLT, former Head, Transformation at PETRONAS Chemicals Group Berhad.',
     navActive: null,
     heroCaps: 'Founder and Principal Consultant',
     heroTitle: 'Schazeril',
     heroTitleEm: 'Shamsuddin.',
-    heroLead: 'A practitioner who ran the system before advising on it.',
+    heroLead: 'Enterprise operating ecosystem architect. A practitioner who ran the system before advising on it.',
   },
   contact: {
     route: '/contact',

@@ -14,6 +14,9 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
   SCHAZERIL CONSULTING in capitals and SCHAZERIL CONSULTING PLT in the footer; horizontal logo lockup in header and footer;
   new closing section on every page.
 - American English throughout (organization, program, behavior, inquiry).
+- Founder page, About and Home founder card aligned with SC's Corporate Profile 2026: career dates and titles at PETRONAS
+  Chemicals Group Berhad, key impact figures, core expertise, education (MPhil in progress, BSc Electrical Engineering),
+  honors and HRD Corp accreditation; quote taken from SC's own profile text; office address on the Contact page.
 - Logo: header and footer lockups rebuilt from SC's own file (15 Nov) in SC's navy #11305F, with more space between mark and
   name for small sizes; header logo enlarged from 46px to 56px (44px on mobile). The coming soon page is unchanged.
 

@@ -84,7 +84,7 @@ export default async function AboutPage() {
             <div className="caps">Founder and Principal Consultant</div>
             <h2 className="h2" style={{ marginTop: '14px' }}>Schazeril Shamsuddin</h2>
             <p className="copy">
-              SC is led by a practitioner who ran the system before advising on it: nearly 14 years at Petronas Chemicals Group, most recently as Head of the Transformation Office, and eight years leading change and organizational effectiveness at OPTIMAL Group of Companies.
+              SC is led by a practitioner who ran the system before advising on it: more than two decades in transformation and organizational effectiveness, most recently as Head, Transformation at PETRONAS Chemicals Group Berhad, across a manufacturing organization of about 5,000 employees.
             </p>
             <div className="btns">
               <Link className="arrow-link" href="/founder">Read the founder profile</Link>
@@ -95,7 +95,7 @@ export default async function AboutPage() {
             <img src="/assets/img/schazeril.jpg" alt="Schazeril Shamsuddin" width={900} height={900} />
             <div className="pc">
               <div className="nm">Schazeril Shamsuddin</div>
-              <div className="rl">Managing Partner | Principal Consultant</div>
+              <div className="rl">Founder and Principal Consultant</div>
             </div>
           </div>
         </div>

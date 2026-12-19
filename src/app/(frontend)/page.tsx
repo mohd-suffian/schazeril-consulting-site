@@ -293,7 +293,7 @@ export default async function HomePage() {
             <div className="caps">Experience</div>
             <h2 className="h2" style={{ marginTop: "14px" }}>Led by a practitioner who ran the system.</h2>
             <p className="copy">
-              SC is led by Schazeril Shamsuddin, who spent more than two decades inside large organizations making transformation hold, most recently as Head of the Transformation Office at Petronas Chemicals Group.
+              SC is led by Schazeril Shamsuddin, who spent more than two decades inside large organizations making transformation hold, most recently as Head, Transformation at PETRONAS Chemicals Group Berhad.
             </p>
             <p className="copy">
               Every engagement is shaped by that operating reality: strategic thinking grounded in how organizations actually work.
@@ -305,15 +305,15 @@ export default async function HomePage() {
             {' '}
             <div className="pc">
               <div className="nm">Schazeril Shamsuddin</div>
-              <div className="rl">Managing Partner | Principal Consultant</div>
-              <blockquote>“Performance at scale is a system, not an initiative.”</blockquote>
+              <div className="rl">Founder and Principal Consultant</div>
+              <blockquote>“The organization itself must be ready and able to operate differently.”</blockquote>
             </div>
           </div>
         </div>
         <div className="wrap">
           <div className="stats">
             <div><b>22</b><span>Years leading organizational transformation</span></div>
-            <div><b>14</b><span>Years at Petronas Chemicals Group</span></div>
+            <div><b>14</b><span>Years at PETRONAS Chemicals Group</span></div>
             <div>
               <b>3</b>
               <span>Core offerings to strengthen how your organization works</span>

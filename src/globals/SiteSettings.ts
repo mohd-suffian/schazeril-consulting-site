@@ -6,7 +6,7 @@ export const SETTINGS_DEFAULTS = {
   whatsappNumber: '60123321875',
   email: 'schaz@schazerilconsulting.com',
   gaMeasurementId: '',
-  office: 'Kuala Lumpur, Malaysia',
+  office: 'Suite 09-01, Level 9, Integra Tower, The Intermark, 348 Jalan Tun Razak, 50400 Kuala Lumpur',
   linkedinCompany: 'https://www.linkedin.com/company/schazeril-consulting/',
   linkedinFounder: 'https://www.linkedin.com/in/schazerilshamsuddin/',
   footerTagline: 'Delivering High-Performance EXOSYSTEM™\nScaling Without Chaos.',
