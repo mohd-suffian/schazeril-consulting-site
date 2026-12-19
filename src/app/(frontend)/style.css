@@ -40,7 +40,7 @@ a{color:inherit}
 /* header */
 .site-header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .site-header .wrap{display:flex;align-items:center;height:72px;gap:44px}
-.brand img{height:46px;width:auto}
+.brand img{height:56px;width:auto}
 .menu{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500;flex:1;color:var(--ink)}
 .menu a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-color:var(--stone)}
@@ -350,7 +350,7 @@ textarea{min-height:130px;resize:vertical}
   .facts{grid-template-columns:1fr}
   .cline,.terms .t{grid-template-columns:1fr;gap:2px}
   .form-card{padding:24px}
-  .brand img{height:38px}
+  .brand img{height:44px}
   .stats b{font-size:44px}
 }
 

@@ -30,7 +30,7 @@ export function Header() {
       <div className="wrap">
         <Link className="brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/logo-h-navy.png" alt="SCHAZERIL CONSULTING" width={153} height={46} />
+          <img src="/assets/img/logo-h-navy.png" alt="SCHAZERIL CONSULTING" width={182} height={56} />
         </Link>
         <ul className={open ? 'menu open' : 'menu'} id="menu">
           {NAV.map((item) => (

@@ -14,6 +14,8 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
   SCHAZERIL CONSULTING in capitals and SCHAZERIL CONSULTING PLT in the footer; horizontal logo lockup in header and footer;
   new closing section on every page.
 - American English throughout (organization, program, behavior, inquiry).
+- Logo: header and footer lockups rebuilt from SC's own file (15 Nov) in SC's navy #11305F, with more space between mark and
+  name for small sizes; header logo enlarged from 46px to 56px (44px on mobile). The coming soon page is unchanged.
 
 ### Added
 - Content panel for the Handover Test: Insights with draft, publish and unpublish, article body and cover; Books with cover,

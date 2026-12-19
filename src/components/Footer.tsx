@@ -13,7 +13,7 @@ export async function Footer() {
           <div>
             <div className="fbrand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/img/logo-h-white.png" alt="SCHAZERIL CONSULTING" width={160} height={48} />
+              <img src="/assets/img/logo-h-white.png" alt="SCHAZERIL CONSULTING" width={156} height={48} />
             </div>
             <p className="ftag">
               {tagline.map((line, i) => (
