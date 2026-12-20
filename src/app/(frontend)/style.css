@@ -565,3 +565,4 @@ sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;lette
 .ei-intro .body p + p{margin-top:16px}
 .ei-intro .pull{margin-top:28px;padding:4px 0 4px 22px;border-left:2px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:var(--navy)}
 @media (max-width:1024px){.ei-intro{grid-template-columns:1fr;gap:28px}}
+.fbar .fver{opacity:.6;margin-right:14px;padding-right:14px;border-right:1px solid #23305a;font-variant-numeric:tabular-nums}

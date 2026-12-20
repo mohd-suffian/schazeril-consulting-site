@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 
+import pkg from '../../package.json'
 import { getPodcasts, getSettings } from '@/lib/content'
 import { LinkedInQr } from './LinkedInQr'
 import { Tm } from './Tm'
@@ -9,6 +10,9 @@ export async function Footer() {
   const s = await getSettings()
   const tagline = s.footerTagline.split('\n')
   const hasPodcasts = (await getPodcasts()).length > 0
+  // Version from the build (APP_VERSION, set by the pipeline from package.json); the commit shows on hover.
+  const version = process.env.APP_VERSION && process.env.APP_VERSION !== 'dev' ? process.env.APP_VERSION : pkg.version
+  const sha = process.env.GIT_SHA && process.env.GIT_SHA !== 'dev' ? process.env.GIT_SHA.slice(0, 7) : null
   return (
     <footer className="site-footer">
       <div className="ftop">
@@ -62,6 +66,7 @@ export async function Footer() {
         <div className="wrap">
           <span>&copy; {new Date().getFullYear()} SCHAZERIL CONSULTING PLT. All rights reserved.</span>
           <span>
+            <span className="fver" title={sha ? `Build ${sha}` : undefined}>v{version}</span>
             Powered by <b><a href="https://kltech.my" target="_blank" rel="noopener">KL Tech</a></b>
           </span>
         </div>
