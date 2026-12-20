@@ -22,8 +22,8 @@ export const Insights: CollectionConfig = {
   labels: { singular: 'Insight', plural: 'Insights' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', '_status', 'publishedDate', 'showOnHome'],
-    description: 'Executive Insights and other articles. Newest first on the Ideas page. Tick "Show on home page" for up to three.',
+    defaultColumns: ['title', 'category', '_status', 'order', 'publishedDate', 'showOnHome'],
+    description: 'Executive Insights and other articles. Shown by Order (lowest first), then newest first. Tick "Show on home page" for up to three.',
     group: 'Website content',
   },
   versions: { drafts: true, maxPerDoc: 20 },
@@ -42,6 +42,11 @@ export const Insights: CollectionConfig = {
     { name: 'category', type: 'select', options: [...INSIGHT_CATEGORIES], required: true, defaultValue: 'ei', admin: { position: 'sidebar' } },
     { name: 'label', type: 'text', admin: { position: 'sidebar', description: 'Small heading on the card. Empty uses the category name.' } },
     { name: 'format', type: 'text', admin: { position: 'sidebar', description: 'Card footer, for example "Article" or "8 min read".' } },
+    {
+      name: 'order',
+      type: 'number',
+      admin: { position: 'sidebar', description: 'Lower numbers show first, for example the issue number. Leave empty to sort by date.' },
+    },
     { name: 'featured', type: 'checkbox', admin: { position: 'sidebar', description: 'Large first card on the Ideas page.' } },
     { name: 'showOnHome', type: 'checkbox', label: 'Show on home page', admin: { position: 'sidebar' } },
     { name: 'sample', type: 'checkbox', admin: { position: 'sidebar', description: 'Marks placeholder content with a Sample tag.' } },

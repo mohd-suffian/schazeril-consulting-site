@@ -258,22 +258,27 @@ export default async function HomePage() {
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="head intro">
-            <h2 className="h2">Executive Insights</h2>
-            <p className="lead">Perspectives that challenge conventional thinking about organizational performance.</p>
-            <p className="copy">
-              Executive Insights is SC&apos;s collection of thought leadership for business leaders, executives and transformation practitioners.
-            </p>
-            <p className="copy">
-              Each insight examines an organizational challenge, questions established assumptions and explores the underlying conditions that influence how organizations perform.
-            </p>
-            <p className="copy">
-              From organizational structure and management systems to empowerment, transformation and business growth, these perspectives are intended to help leaders look beyond visible symptoms and understand what is really happening within their organizations.
-            </p>
-            <p className="copy">
-              They are not prescriptions or one-size-fits-all solutions. They are invitations to think differently, ask better questions and reconsider how organizations are designed and managed.
-            </p>
-            <p className="copy strong">Because better organizational performance begins with better organizational thinking.</p>
+          <div className="ei-intro">
+            <div>
+              <div className="caps">Ideas</div>
+              <h2 className="h2">Executive Insights</h2>
+              <p className="lead">Perspectives that challenge conventional thinking about organizational performance.</p>
+            </div>
+            <div className="body">
+              <p>
+                Executive Insights is SC&apos;s collection of thought leadership for business leaders, executives and transformation practitioners.
+              </p>
+              <p>
+                Each insight examines an organizational challenge, questions established assumptions and explores the underlying conditions that influence how organizations perform.
+              </p>
+              <p>
+                From organizational structure and management systems to empowerment, transformation and business growth, these perspectives are intended to help leaders look beyond visible symptoms and understand what is really happening within their organizations.
+              </p>
+              <p>
+                They are not prescriptions or one-size-fits-all solutions. They are invitations to think differently, ask better questions and reconsider how organizations are designed and managed.
+              </p>
+              <p className="pull">Because better organizational performance begins with better organizational thinking.</p>
+            </div>
           </div>
           <InsightsGrid items={insights} plain />
           <div className="btns"><Link className="arrow-link" href="/ideas">All insights</Link></div>

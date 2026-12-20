@@ -56,7 +56,8 @@ export const getInsights = cache(async ({ homeOnly = false } = {}): Promise<Insi
     where: {
       and: [{ category: { not_in: HIDDEN_INSIGHT_CATEGORIES } }, ...(homeOnly ? [{ showOnHome: { equals: true } }] : [])],
     },
-    sort: homeOnly ? ['-publishedDate'] : ['-featured', '-publishedDate'],
+    // Order (issue number) first, items without one after, then newest first.
+    sort: homeOnly ? ['order', '-publishedDate'] : ['-featured', 'order', '-publishedDate'],
     limit: homeOnly ? 3 : 100,
     depth: 0,
     ...PUBLIC,

@@ -23,6 +23,11 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Ideas: Executive Insights header line replaced with SC's text.
 - Founder: Lead Design Change dates 2018 to 2021, Head OeXMS dates 2012 to 2018, MPhil "Since 2020, expected 2027".
 - Diagnosis: page reduced to SC's OED text and a Start a Conversation call to action.
+- LinkedIn QR code to Schazeril's personal profile on the Contact page and in the footer (desktop only, as on the coming
+  soon page), as asked in SC's 20 Dec email.
+- Insights have an Order field (for example the issue number); lists show Order first, then newest first. Migration
+  20261220_170723_insight_order adds the column; existing content is unchanged.
+- Home: Executive Insights introduction laid out in two columns, heading and lead on the left, text and closing line on the right.
 
 ### Changed (phase 1 scope, SOW-2026-0001 v2.1, and SC feedback of 15 Nov 2026)
 - Pages restructured to the SOW page inventory inside the four-pillar navigation (Home, Ideas, Diagnosis, Dialogue, Transform).

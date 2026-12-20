@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 
 import { getPodcasts, getSettings } from '@/lib/content'
+import { LinkedInQr } from './LinkedInQr'
 import { Tm } from './Tm'
 
 export async function Footer() {
@@ -25,6 +26,7 @@ export async function Footer() {
                 </Fragment>
               ))}
             </p>
+            <LinkedInQr href={s.linkedinFounder} dark />
           </div>
           <div>
             <h4>Explore</h4>

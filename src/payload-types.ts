@@ -132,7 +132,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Executive Insights and other articles. Newest first on the Ideas page. Tick "Show on home page" for up to three.
+ * Executive Insights and other articles. Shown by Order (lowest first), then newest first. Tick "Show on home page" for up to three.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "insights".
@@ -184,6 +184,10 @@ export interface Insight {
    * Card footer, for example "Article" or "8 min read".
    */
   format?: string | null;
+  /**
+   * Lower numbers show first, for example the issue number. Leave empty to sort by date.
+   */
+  order?: number | null;
   /**
    * Large first card on the Ideas page.
    */
@@ -471,6 +475,7 @@ export interface InsightsSelect<T extends boolean = true> {
   category?: T;
   label?: T;
   format?: T;
+  order?: T;
   featured?: T;
   showOnHome?: T;
   sample?: T;

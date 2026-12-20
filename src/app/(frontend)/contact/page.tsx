@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPageCopy, pageMetadata, getSettings } from '@/lib/content'
 import { ContactForm } from '@/components/ContactForm'
+import { LinkedInQr } from '@/components/LinkedInQr'
 
 // Ported from legacy/v2/contact.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
 const KEY = 'contact'
@@ -41,6 +42,7 @@ export default async function ContactPage() {
               <a href={s.linkedinFounder} target="_blank" rel="noopener">Schazeril Shamsuddin</a>
             </div>
             <div className="cline"><b>Office</b><span>{s.office}</span></div>
+            <LinkedInQr href={s.linkedinFounder} />
           </div>
           <div className="form-card">
             <ContactForm />
