@@ -10,6 +10,11 @@ export const INSIGHT_CATEGORIES = [
   { value: 'fw', label: 'Frameworks' },
 ] as const
 
+// Categories kept off the site until SC has content for them (SC feedback, 20 Dec 2026): SC | Outside-In,
+// Articles and Research, Podcasts and Videos. Remove a value here to bring its filter and cards back.
+export const HIDDEN_INSIGHT_CATEGORIES: string[] = ['oi', 'ar', 'pv']
+export const VISIBLE_INSIGHT_CATEGORIES = INSIGHT_CATEGORIES.filter((c) => !HIDDEN_INSIGHT_CATEGORIES.includes(c.value))
+
 // Executive Insights (SOW pages 5 and 6). Drafts: Save draft keeps it off the site; Publish puts it live;
 // Unpublish takes it down again.
 export const Insights: CollectionConfig = {

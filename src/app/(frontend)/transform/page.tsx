@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Closing } from '@/components/Closing'
 import { getPageCopy, pageMetadata, getOnePager } from '@/lib/content'
 
-// Ported from legacy/v2/transform.html by scripts/port-v2.mjs. Edit freely; hero copy and SEO come from Payload (Page copy).
+// How We Help (SOW page 4). Hero copy and SEO come from Payload (Page copy). Offer and approach copy from SC's 20 Dec 2026 feedback.
 const KEY = 'transform'
 
 export function generateMetadata(): Promise<Metadata> {
@@ -22,114 +22,136 @@ export default async function TransformPage() {
           <h1>{copy.heroTitle}{' '}{copy.heroTitleEm ? <em>{copy.heroTitleEm}</em> : null}</h1>
           <p className="lead">{copy.heroLead}</p>
           <nav className="jumps" aria-label="On this page">
-            <a href="#offerings">Core offerings</a>
+            <a href="#offerings">Three ways</a>
             <a href="#approach">Our approach</a>
             <a href="#engage">How we engage</a>
             <a href="#programs">Programs</a>
-            <a href="#evidence">Evidence</a>
           </nav>
         </div>
       </section>
       <section className="section" id="offerings">
         <div className="wrap">
-          <div className="head"><h2 className="h2">Three ways to strengthen how your organization works</h2></div>
+          <div className="head intro">
+            <div className="caps">Transform</div>
+            <h2 className="h2" style={{ marginTop: '14px' }}>Three ways to move forward</h2>
+            <p className="lead">
+              Every organization faces different challenges. Some need a fresh perspective. Others need transformation orchestrated across the enterprise. And some leaders simply need an experienced thinking partner.
+            </p>
+            <p className="copy">
+              SCHAZERIL CONSULTING offers three ways to engage, depending on the challenge, the scale of change and the support required.
+            </p>
+          </div>
           <div className="ocards">
             <a className="ocard" href="#o1">
               <span className="n">01</span>
-              <h3>Scaling Without Chaos</h3>
-              <p>For growing businesses where growth is outpacing the operating model.</p>
+              <h3>Conversation &amp; Executive Dialogue</h3>
+              <p>Understand the challenge. Challenge assumptions. Create clarity.</p>
+              <span className="kind">Dialogue-led engagement</span>
               <span className="arrow-link">Details</span>
             </a>
             {' '}
             <a className="ocard" href="#o2">
               <span className="n">02</span>
-              <h3>Enterprise Transformation & Organizational Coherence</h3>
-              <p>For organizations navigating ERP, restructuring, M&A or major change.</p>
+              <h3>Enterprise Transformation Orchestration</h3>
+              <p>Plan, align and orchestrate organisation-wide change.</p>
+              <span className="kind">Transformation-led engagement</span>
               <span className="arrow-link">Details</span>
             </a>
             {' '}
             <a className="ocard" href="#o3">
               <span className="n">03</span>
-              <h3>Executive Advisory & Transformation Capability</h3>
-              <p>For leadership teams that need senior practitioner support.</p>
+              <h3>Executive Advisory</h3>
+              <p>An independent thinking partner for leaders.</p>
+              <span className="kind">Relationship-led engagement</span>
               <span className="arrow-link">Details</span>
             </a>
           </div>
           <div style={{ marginTop: "48px" }}>
-            <div className="offer" id="o1">
+            <div className="offer two" id="o1">
               <div className="num">01</div>
               <div>
-                <h3>Scaling Without Chaos</h3>
-                <p className="for">For growing businesses where growth is outpacing the operating model.</p>
+                <h3>Conversation &amp; Executive Dialogue</h3>
+                <p className="for">Start with better questions. Find clarity before committing to change.</p>
                 <p>
-                  SC strengthens the structures, governance, decision rights and management processes needed to scale with greater clarity and control.
+                  Meaningful transformation begins with understanding the real organizational challenges, not rushing into solutions.
+                </p>
+                <p>
+                  SC facilitates focused conversations and executive dialogues that help business owners, leadership teams and organizations examine their assumptions, surface underlying issues and explore what it takes to improve organizational performance.
+                </p>
+                <p>Engagements include:</p>
+                <ul className="engagements">
+                  <li>
+                    <b>Scaling Without Chaos (SWC)</b>: helping SME business owners and leaders understand the organizational challenges that come with growth, and what needs to evolve to scale sustainably.
+                  </li>
+                  <li>
+                    <b>Transformation That Sticks (TTS)</b>: engaging leaders in the challenges of making transformation meaningful, executable and sustainable, rather than allowing it to become another temporary initiative.
+                  </li>
+                  <li>
+                    <b>Book Dialogues</b>: facilitated conversations using SC&apos;s books as a starting point to challenge conventional thinking and explore practical implications for organizations.
+                  </li>
+                </ul>
+                <p>
+                  These engagements create awareness, encourage meaningful discussion and help leaders identify where further action may be needed.
                 </p>
                 <div className="btns" style={{ marginTop: "22px" }}>
-                  <Link className="arrow-link" href="/contact?topic=Transform">Discuss this offering</Link>
+                  <Link className="arrow-link" href="/contact?topic=Dialogue">Discuss this offering</Link>
                 </div>
               </div>
-              <div className="outcome">
-                <div className="caps">Intended outcome</div>
-                <p>
-                  A more scalable operating model, with clearer accountability and fewer recurring coordination problems.
-                </p>
-              </div>
             </div>
-            <div className="offer" id="o2">
+            <div className="offer two" id="o2">
               <div className="num">02</div>
               <div>
-                <h3>Enterprise Transformation & Organizational Coherence</h3>
-                <p className="for">
-                  For organizations navigating ERP or digital transformation, restructuring, M&A, or major strategic change.
+                <h3>Enterprise Transformation Orchestration</h3>
+                <p className="for">Turning transformation ambition into coordinated organizational action.</p>
+                <p>
+                  We help organizations plan and orchestrate the full scope of organizational change, from strategic intent and organizational readiness through to execution and sustained outcomes.
                 </p>
                 <p>
-                  SC works across leadership, functions and implementation partners to align organizational readiness, adoption, governance and execution.
+                  SC works with leadership to connect transformation priorities, organizational structures, management systems, work processes, decision authority and people capabilities into one coherent effort.
+                </p>
+                <p>
+                  The focus is not simply on managing a portfolio of projects. It is on ensuring that the organization is ready, aligned and equipped to translate transformation ambition into business results.
                 </p>
                 <div className="btns" style={{ marginTop: "22px" }}>
                   <Link className="arrow-link" href="/contact?topic=Transform">Discuss this offering</Link>
                 </div>
-              </div>
-              <div className="outcome">
-                <div className="caps">Intended outcome</div>
-                <p>
-                  Better-connected change efforts, stronger adoption and a clearer path from transformation activity to value realization.
-                </p>
               </div>
             </div>
-            <div className="offer" id="o3">
+            <div className="offer two" id="o3">
               <div className="num">03</div>
               <div>
-                <h3>Executive Advisory & Transformation Capability</h3>
-                <p className="for">
-                  For leadership teams that need senior practitioner support or want to strengthen internal change capability.
+                <h3>Executive Advisory</h3>
+                <p className="for">Your organizational thinking partner.</p>
+                <p>
+                  A flexible, ongoing advisory relationship for business owners, CEOs and senior leaders navigating complex organizational and business decisions.
                 </p>
                 <p>
-                  SC provides executive advisory, Transformation Office and PMO support, and capability development for leaders and internal teams.
+                  SC provides direct access to an experienced, independent perspective: a confidential sounding board to help leaders challenge assumptions, think through difficult questions, clarify priorities and consider the implications of their decisions.
+                </p>
+                <p>
+                  Whether dealing with organizational change, growth challenges, leadership issues or execution gaps, leaders have a trusted thinking partner to turn to when they need one.
+                </p>
+                <p>
+                  This is not a consulting project or a prescribed transformation programme. It is access to independent counsel, practical insights and constructive challenge when they matter most.
                 </p>
                 <div className="btns" style={{ marginTop: "22px" }}>
-                  <Link className="arrow-link" href="/contact?topic=Transform">Discuss this offering</Link>
+                  <Link className="arrow-link" href="/contact?topic=Advisory">Discuss this offering</Link>
                 </div>
-              </div>
-              <div className="outcome">
-                <div className="caps">Intended outcome</div>
-                <p>
-                  Stronger executive decisions, more coherent transformation governance and capability that remains in the organization.
-                </p>
               </div>
             </div>
           </div>
           <div className="download" id="one-pager">
             <div>
               <div className="caps">Executive Advisory</div>
-              <h3>Three Ways to Strengthen How Your Organization Works</h3>
-              <p>The SC one-pager on the three core offerings, for sharing with your leadership team.</p>
+              <h3>SC Executive Advisor</h3>
+              <p>An introduction to SC&apos;s Executive Advisory, for sharing with your leadership team.</p>
             </div>
             {onePager ? (
               <a className="btn btn-navy" href={onePager.url} download target="_blank" rel="noopener">
-                Download PDF{onePager.size ? ` (${onePager.size})` : ''}
+                {onePager.isPdf ? 'Download PDF' : 'Download'}{onePager.size ? ` (${onePager.size})` : ''}
               </a>
             ) : (
-              <span className="note">PDF to be supplied by SC</span>
+              <span className="note">One-pager to be supplied by SC</span>
             )}
           </div>
         </div>
@@ -138,11 +160,24 @@ export default async function TransformPage() {
         <div className="wrap exo">
           <div>
             <div className="caps">Our approach</div>
-            <h2 className="h2" style={{ marginTop: "14px" }}>The High-Performance EXOSYSTEM™</h2>
-            <p className="lead">
-              SC works on the organization as a whole, not one function or initiative at a time. Every engagement draws on four underlying dimensions, applied to your context.
+            <h2 className="h2" style={{ marginTop: "14px" }}>The High-Performance EXOSYSTEM<sup className="tm">™</sup></h2>
+            <p className="lead"><b>Performance at Scale Is a System, Not an Initiative.</b></p>
+            <p className="copy">
+              The High-Performance EXOSYSTEM<sup className="tm">™</sup> is SC&apos;s way of understanding how an organization works as one interconnected system.
             </p>
-            <div className="statements">
+            <p className="copy">
+              Organizational performance does not come from isolated improvements in structure, processes or people. It emerges when four essential elements work together.
+            </p>
+            <p className="copy">
+              These four elements are interdependent. A well-designed process cannot perform effectively when decisions are constantly escalated. Empowerment cannot flourish without clear authority and accountability. Management systems lose their value when they are disconnected from how work actually gets done.
+            </p>
+            <p className="copy">
+              The EXOSYSTEM<sup className="tm">™</sup> brings these elements together to help organizations reduce friction, strengthen organizational coherence and deliver sustained performance.
+            </p>
+            <p className="copy strong">
+              Because performance is not engineered through isolated initiatives. It is built through how the entire organization works together.
+            </p>
+            <div className="statements" style={{ marginTop: "30px" }}>
               <div className="statement">
                 <h3>Whole-organization perspective</h3>
                 <p>Strategy, structure, process and behavior treated as one system.</p>
@@ -234,17 +269,6 @@ export default async function TransformPage() {
                 <span className="caps">Lab</span>
                 <span className="status">On request</span>
               </div>
-              <h3>AI & Organizational Readiness Lab</h3>
-              <p>
-                Examining whether organizations are structurally and organizationally ready to adopt and leverage AI.
-              </p>
-              <span className="arrow-link">Inquire</span>
-            </Link>
-            <Link className="prog" href="/contact?topic=Program">
-              <div className="top">
-                <span className="caps">Lab</span>
-                <span className="status">On request</span>
-              </div>
               <h3>Future-Ready Workforce</h3>
               <p>
                 Developing the capabilities, roles and organizational conditions required for the future of work.
@@ -253,39 +277,28 @@ export default async function TransformPage() {
             </Link>
             <Link className="prog" href="/contact?topic=Program">
               <div className="top">
-                <span className="caps">Lab</span>
+                <span className="caps">Program</span>
                 <span className="status">On request</span>
               </div>
-              <h3>Enterprise AI Ethics Lab</h3>
+              <h3>Enterprise AI Ethics: Understanding AI. Preserving Human Capability. Sustaining Organizational Resilience.</h3>
               <p>
-                Building organizational understanding of responsible AI adoption, governance and accountability.
+                Understanding AI, preserving human judgment and capability, and ensuring responsible adoption, accountability and organizational resilience.
               </p>
+              <span className="arrow-link">Inquire</span>
+            </Link>
+            <Link className="prog" href="/contact?topic=Program">
+              <div className="top">
+                <span className="caps">Program</span>
+                <span className="status">On request</span>
+              </div>
+              <h3>Beyond Individuals: Building Capability That Endures</h3>
+              <p>Developing talent, preparing successors and sustaining organizational performance.</p>
               <span className="arrow-link">Inquire</span>
             </Link>
           </div>
           <p className="note" style={{ marginTop: "24px" }}>
             The portfolio grows over time. Ask SC about current programs and in-house delivery.
           </p>
-        </div>
-      </section>
-      <section className="section" id="evidence">
-        <div className="wrap split">
-          <div>
-            <h2 className="h2">Evidence of impact</h2>
-            <p className="lead">
-              Selected case studies will be published here with client permission, showing the challenge, SC's approach and the results.
-            </p>
-            <div className="btns"><Link className="arrow-link" href="/contact">Ask about relevant experience</Link></div>
-          </div>
-          <div className="slot" style={{ minHeight: "360px" }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <rect x="3" y="6" width={18} height={14} rx="2"></rect>
-              <circle cx="12" cy="13" r="3.5"></circle>
-              <path d="M8 6l1.5-2h5L16 6"></path>
-            </svg>
-            <b>Case study: challenge, approach and results, with client approval</b>
-            <small>Photo to be supplied by SC</small>
-          </div>
         </div>
       </section>
       <Closing />

@@ -5,6 +5,7 @@ import { cache } from 'react'
 
 import { pageDefaults, type PageKey, type PageDefaults } from '@/content/page-defaults'
 import { SETTINGS_DEFAULTS, type Settings } from '@/globals/SiteSettings'
+import { HIDDEN_INSIGHT_CATEGORIES } from '@/collections/Insights'
 import type { Book, Insight, Media, Podcast } from '@/payload-types'
 
 export const payloadClient = cache(() => getPayload({ config }))
@@ -52,7 +53,9 @@ export const getInsights = cache(async ({ homeOnly = false } = {}): Promise<Insi
   const payload = await payloadClient()
   const res = await payload.find({
     collection: 'insights',
-    where: homeOnly ? { showOnHome: { equals: true } } : {},
+    where: {
+      and: [{ category: { not_in: HIDDEN_INSIGHT_CATEGORIES } }, ...(homeOnly ? [{ showOnHome: { equals: true } }] : [])],
+    },
     sort: homeOnly ? ['-publishedDate'] : ['-featured', '-publishedDate'],
     limit: homeOnly ? 3 : 100,
     depth: 0,
@@ -76,7 +79,13 @@ export const getInsights = cache(async ({ homeOnly = false } = {}): Promise<Insi
 
 export const getInsight = cache(async (slug: string): Promise<Insight | null> => {
   const payload = await payloadClient()
-  const res = await payload.find({ collection: 'insights', where: { slug: { equals: slug } }, limit: 1, depth: 1, ...PUBLIC })
+  const res = await payload.find({
+    collection: 'insights',
+    where: { and: [{ slug: { equals: slug } }, { category: { not_in: HIDDEN_INSIGHT_CATEGORIES } }] },
+    limit: 1,
+    depth: 1,
+    ...PUBLIC,
+  })
   return res.docs[0] ?? null
 })
 
@@ -103,11 +112,11 @@ export function mediaOf(value: number | Media | null | undefined): Media | null 
   return value && typeof value === 'object' ? value : null
 }
 
-export const getOnePager = cache(async (): Promise<{ url: string; size: string | null } | null> => {
+export const getOnePager = cache(async (): Promise<{ url: string; size: string | null; isPdf: boolean } | null> => {
   const payload = await payloadClient()
   const doc = await payload.findGlobal({ slug: 'site-settings', depth: 1 })
   const file = mediaOf(doc.advisoryOnePager)
   if (!file?.url) return null
   const size = file.filesize ? `${Math.max(1, Math.round(file.filesize / 1024))} KB` : null
-  return { url: file.url, size }
+  return { url: file.url, size, isPdf: file.mimeType === 'application/pdf' }
 })

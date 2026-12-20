@@ -13,7 +13,15 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
-  icons: { icon: '/assets/img/logo-mark.png' },
+  // SC's own icon marks (20 Dec 2026): navy on light browser themes, white on dark; PNG for older browsers.
+  icons: {
+    icon: [
+      { url: '/assets/img/logo-mark-blue.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
+      { url: '/assets/img/logo-mark-white.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
+      { url: '/assets/img/logo-mark.png', type: 'image/png' },
+    ],
+    apple: '/assets/img/logo-mark.png',
+  },
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {

@@ -8,14 +8,14 @@ const checks = [
   ['/ideas/podcasts', 'Video Podcasts'],
   ['/diagnosis', 'Diagnosis'],
   ['/dialogue', 'Dialogue'],
-  ['/transform', 'Three ways to strengthen'],
-  ['/about', 'Three core offerings'],
+  ['/transform', 'Three ways to move forward'],
+  ['/about', 'Three ways to engage'],
   ['/founder', 'Schazeril Shamsuddin'],
   ['/contact', 'Send inquiry'],
   ['/privacy', 'Privacy Policy'],
   ['/confidentiality', 'Confidentiality'],
   ['/terms', 'Terms'],
-  ['/situation-growth', 'Three ways to strengthen'],
+  ['/situation-growth', 'Three ways to move forward'],
   ['/admin/login', null],
 ]
 let failed = 0

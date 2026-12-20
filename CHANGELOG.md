@@ -4,6 +4,26 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Changed (SC feedback of 20 Dec 2026)
+- Hidden until SC has content: client testimonials on Home, the SC | Outside-In, Articles and Research and Podcasts and
+  Videos insight categories (filters and cards), the video podcasts card and the Video Podcasts footer link (both return
+  once an episode is published), and the Evidence of impact section on How We Help.
+- Every ™ shows as superscript, including the footer tagline and insight titles from the CMS.
+- Offer names updated to Conversation & Executive Dialogue, Enterprise Transformation Orchestration and Executive Advisory
+  on How We Help, About, the Contact form topic list and the How We Help search description.
+- LinkedIn links in the footer and on the Contact page go to Schazeril Shamsuddin's personal profile.
+- Favicon uses SC's own icon marks (navy on light browser themes, white on dark).
+- Home: new Executive Insights introduction; new Experience text; stats are 25+ years corporate experience, 22 years
+  leading and designing transformation and 2 books; Executive Insights cards always read EXECUTIVE INSIGHTS.
+- Books without purchase links show Coming soon; book tiles show the subtitle and the first paragraph of the synopsis.
+- How We Help: Our Approach and "Three ways to move forward" rebuilt with SC's copy, including the SWC, TTS and Book
+  Dialogues engagements; each "Discuss this offering" link preselects its own Contact topic; Enterprise AI Ethics renamed,
+  AI & Organizational Readiness Lab removed, Beyond Individuals: Building Capability That Endures added; the Executive
+  Advisor one-pager download accepts an image as well as a PDF.
+- Ideas: Executive Insights header line replaced with SC's text.
+- Founder: Lead Design Change dates 2018 to 2021, Head OeXMS dates 2012 to 2018, MPhil "Since 2020, expected 2027".
+- Diagnosis: page reduced to SC's OED text and a Start a Conversation call to action.
+
 ### Changed (phase 1 scope, SOW-2026-0001 v2.1, and SC feedback of 15 Nov 2026)
 - Pages restructured to the SOW page inventory inside the four-pillar navigation (Home, Ideas, Diagnosis, Dialogue, Transform).
 - New pages: Founder, Books (modal per book with a shareable link), Video Podcasts, Insight article template.

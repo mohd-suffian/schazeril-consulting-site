@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { BookCover, type BookView } from './BookCover'
+import { BookCover, isComingSoon, type BookView } from './BookCover'
 
 const BASE = '/ideas/books'
 
@@ -32,7 +32,8 @@ export function BooksBrowser({ books }: { books: BookView[] }) {
             <BookCover book={book} alt={i % 2 === 1} />
             <span>
               <span className="caps" style={{ color: 'var(--gold)' }}>
-                Book{book.sample ? <span className="sample">Sample</span> : null}
+                Book{isComingSoon(book) ? <span className="soon">Coming soon</span> : null}
+                {book.sample ? <span className="sample">Sample</span> : null}
               </span>
               <span className="h3">{book.title}</span>
               {book.subtitle ? <span className="sub">{book.subtitle}</span> : null}
@@ -53,7 +54,8 @@ export function BooksBrowser({ books }: { books: BookView[] }) {
             <BookCover book={open} alt={openIndex % 2 === 1} />
             <div>
               <div className="caps" style={{ color: 'var(--gold)' }}>
-                Book{open.sample ? <span className="sample">Sample</span> : null}
+                Book{isComingSoon(open) ? <span className="soon">Coming soon</span> : null}
+                {open.sample ? <span className="sample">Sample</span> : null}
               </div>
               <h2 id="book-modal-title" className="h3" style={{ marginTop: '8px' }}>{open.title}</h2>
               {open.subtitle ? <p className="sub">{open.subtitle}</p> : null}
@@ -69,7 +71,7 @@ export function BooksBrowser({ books }: { books: BookView[] }) {
                   ))}
                 </div>
               ) : (
-                <p className="note">Purchase links coming soon.</p>
+                <p className="note">Coming soon.</p>
               )}
               <ShareLink slug={open.slug} />
             </div>

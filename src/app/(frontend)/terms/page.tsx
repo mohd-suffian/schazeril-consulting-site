@@ -30,7 +30,7 @@ export default async function TermsPage() {
             </div>
             <div className="kp">
               <h3>SC owns its content</h3>
-              <p>Frameworks, insights and the EXOSYSTEM™ are SC's intellectual property.</p>
+              <p>Frameworks, insights and the EXOSYSTEM<sup className="tm">™</sup> are SC's intellectual property.</p>
             </div>
             <div className="kp">
               <h3>Not professional advice</h3>
@@ -63,7 +63,7 @@ export default async function TermsPage() {
             <section id="s2">
               <h2><span>02</span>Intellectual property and copyright</h2>
               <p>
-                All content on this website, including text, frameworks, diagrams, publications, Executive Insights, videos and the High-Performance EXOSYSTEM™ and Scaling Without Chaos names, is owned by or licensed to SCHAZERIL CONSULTING PLT and protected by copyright and other laws.
+                All content on this website, including text, frameworks, diagrams, publications, Executive Insights, videos and the High-Performance EXOSYSTEM<sup className="tm">™</sup> and Scaling Without Chaos names, is owned by or licensed to SCHAZERIL CONSULTING PLT and protected by copyright and other laws.
               </p>
               <p>
                 You may view and share links to this content for personal, non-commercial use. You may not copy, adapt, republish or use it commercially, including in training or consulting materials, without SC's written permission.

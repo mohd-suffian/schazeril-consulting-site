@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Closing } from '@/components/Closing'
-import { getPageCopy, pageMetadata, getInsights } from '@/lib/content'
+import { getPageCopy, pageMetadata, getInsights, getPodcasts } from '@/lib/content'
 import { InsightsGrid } from '@/components/InsightsGrid'
 import { BooksAndPodcasts } from '@/components/BooksAndPodcasts'
 
@@ -15,6 +15,7 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const copy = await getPageCopy(KEY)
   const insights = await getInsights({ homeOnly: true })
+  const hasPodcasts = (await getPodcasts()).length > 0
   return (
     <>
       <section className="hero2">
@@ -109,10 +110,10 @@ export default async function HomePage() {
             <div className="caps">The thinking behind SC</div>
             <h2 className="h2" style={{ marginTop: "14px" }}>Performance at scale is a system, not an initiative.</h2>
             <p className="lead">
-              The High-Performance EXOSYSTEM™ is how SC sees organizations: as one interconnected system rather than a collection of separate functions, projects and initiatives. Sustained performance comes from how the whole organization works together.
+              The High-Performance EXOSYSTEM<sup className="tm">™</sup> is how SC sees organizations: as one interconnected system rather than a collection of separate functions, projects and initiatives. Sustained performance comes from how the whole organization works together.
             </p>
             <div className="btns">
-              <Link className="btn btn-light" href="/transform#approach">Explore the EXOSYSTEM™</Link>
+              <Link className="btn btn-light" href="/transform#approach">Explore the EXOSYSTEM<sup className="tm">™</sup></Link>
             </div>
           </div>
           <div className="dims">
@@ -151,7 +152,7 @@ export default async function HomePage() {
             <Link className="pillar" href="/ideas">
               <div className="caps">Ideas</div>
               <h3>How SC thinks</h3>
-              <p>Executive Insights, Outside-In perspectives, books, podcasts and frameworks.</p>
+              <p>Executive Insights, books and frameworks.</p>
               <span className="arrow-link">Explore Ideas</span>
             </Link>
             {' '}
@@ -222,13 +223,13 @@ export default async function HomePage() {
         </div>
       </section>
       <section className="section paper">
-        <div className="wrap why">
+        <div className="wrap">
           <div>
             <h2 className="h2">Why leaders choose SC</h2>
             <p className="lead">
               Deep specialist experience and direct senior involvement, without the layers of a large consulting firm.
             </p>
-            <div style={{ marginTop: "34px" }}>
+            <div style={{ marginTop: "34px", maxWidth: "820px" }}>
               <div className="statements">
                 <div className="statement">
                   <h3>Senior practitioners, directly involved</h3>
@@ -243,7 +244,7 @@ export default async function HomePage() {
                 <div className="statement">
                   <h3>The whole organization, not one function</h3>
                   <p>
-                    The High-Performance EXOSYSTEM™ connects structure, process, decisions and behavior.
+                    The High-Performance EXOSYSTEM<sup className="tm">™</sup> connects structure, process, decisions and behavior.
                   </p>
                 </div>
                 <div className="statement">
@@ -253,29 +254,26 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          <div>
-            <div className="quote">
-              <blockquote>“Client testimonial to be supplied by SC, with the client's permission.”</blockquote>
-              <cite>
-                Name, title, organization{' '}
-                <span className="sample">Sample</span>
-              </cite>
-            </div>
-            <div className="quote" style={{ marginTop: "20px" }}>
-              <blockquote>“A second testimonial, ideally from a CEO or business owner.”</blockquote>
-              <cite>
-                Name, title, organization{' '}
-                <span className="sample">Sample</span>
-              </cite>
-            </div>
-          </div>
         </div>
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="head">
+          <div className="head intro">
             <h2 className="h2">Executive Insights</h2>
-            <p className="lead">Selected perspectives on growth, organizational complexity and transformation.</p>
+            <p className="lead">Perspectives that challenge conventional thinking about organizational performance.</p>
+            <p className="copy">
+              Executive Insights is SC&apos;s collection of thought leadership for business leaders, executives and transformation practitioners.
+            </p>
+            <p className="copy">
+              Each insight examines an organizational challenge, questions established assumptions and explores the underlying conditions that influence how organizations perform.
+            </p>
+            <p className="copy">
+              From organizational structure and management systems to empowerment, transformation and business growth, these perspectives are intended to help leaders look beyond visible symptoms and understand what is really happening within their organizations.
+            </p>
+            <p className="copy">
+              They are not prescriptions or one-size-fits-all solutions. They are invitations to think differently, ask better questions and reconsider how organizations are designed and managed.
+            </p>
+            <p className="copy strong">Because better organizational performance begins with better organizational thinking.</p>
           </div>
           <InsightsGrid items={insights} plain />
           <div className="btns"><Link className="arrow-link" href="/ideas">All insights</Link></div>
@@ -283,7 +281,7 @@ export default async function HomePage() {
       </section>
       <section className="section paper" id="books">
         <div className="wrap">
-          <div className="head"><h2 className="h2">Books, podcasts and video</h2></div>
+          <div className="head"><h2 className="h2">{hasPodcasts ? 'Books and video podcasts' : 'Books'}</h2></div>
           <BooksAndPodcasts />
         </div>
       </section>
@@ -291,13 +289,14 @@ export default async function HomePage() {
         <div className="wrap who">
           <div>
             <div className="caps">Experience</div>
-            <h2 className="h2" style={{ marginTop: "14px" }}>Led by a practitioner who ran the system.</h2>
+            <h2 className="h2" style={{ marginTop: "14px" }}>Led by a practitioner who has spent decades building and transforming organizations.</h2>
             <p className="copy">
-              SC is led by Schazeril Shamsuddin, who spent more than two decades inside large organizations making transformation hold, most recently as Head, Transformation at PETRONAS Chemicals Group Berhad.
+              SCHAZERIL CONSULTING is led by Schazeril Shamsuddin, bringing more than 25 years of corporate experience, including 22 years leading and designing organizational transformation.
             </p>
             <p className="copy">
-              Every engagement is shaped by that operating reality: strategic thinking grounded in how organizations actually work.
+              His experience spans organizational design, operating model design and culture transformation, grounded in the realities of making organizations work, not simply designing how they should work.
             </p>
+            <p className="copy">He brings this practical experience into every SC engagement.</p>
             <div className="btns"><Link className="arrow-link" href="/about#founder">Meet the founder</Link></div>
           </div>
           <div className="pcard">
@@ -311,14 +310,10 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="wrap">
-          <div className="stats">
-            <div><b>22</b><span>Years leading organizational transformation</span></div>
-            <div><b>14</b><span>Years at PETRONAS Chemicals Group</span></div>
-            <div>
-              <b>3</b>
-              <span>Core offerings to strengthen how your organization works</span>
-            </div>
-            <div><b>20</b><span>Part Scaling Without Chaos leadership series</span></div>
+          <div className="stats three">
+            <div><b>25+</b><span>Years of corporate experience</span></div>
+            <div><b>22</b><span>Years leading and designing transformation</span></div>
+            <div><b>2</b><span>Books authored on organizational change and performance</span></div>
           </div>
         </div>
       </section>

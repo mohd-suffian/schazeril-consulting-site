@@ -28,7 +28,7 @@ export const pageDefaults = {
   ideas: {
     route: '/ideas',
     metaTitle: `Ideas and Executive Insights | ${BRAND}`,
-    metaDescription: "Executive Insights, books and video podcasts from SCHAZERIL CONSULTING on organizational performance, growth and transformation.",
+    metaDescription: 'Executive Insights and books from SCHAZERIL CONSULTING: perspectives that challenge conventional thinking about organizational performance.',
     navActive: '/ideas',
     heroCaps: 'Ideas',
     heroTitle: 'How SC',
@@ -58,12 +58,12 @@ export const pageDefaults = {
   diagnosis: {
     route: '/diagnosis',
     metaTitle: `Diagnosis (OED) | ${BRAND}`,
-    metaDescription: 'The Organizational Effectiveness Diagnosis (OED) helps leaders identify the underlying sources of organizational friction.',
+    metaDescription: "SC's Organizational Effectiveness Diagnosis (OED) helps leaders understand how their organization is functioning and where attention is needed to improve performance.",
     navActive: '/diagnosis',
     heroCaps: 'Organizational Effectiveness Diagnosis (OED)',
-    heroTitle: 'Understanding',
-    heroTitleEm: 'organizational reality.',
-    heroLead: 'Before fixing performance, understand what is really happening. The OED helps leaders identify the underlying sources of organizational friction.',
+    heroTitle: 'See beyond the symptoms.',
+    heroTitleEm: "Understand what's really happening.",
+    heroLead: '',
   },
   dialogue: {
     route: '/dialogue',
@@ -78,7 +78,7 @@ export const pageDefaults = {
   transform: {
     route: '/transform',
     metaTitle: `How We Help | ${BRAND}`,
-    metaDescription: 'Three ways SCHAZERIL CONSULTING strengthens how your organization works: Scaling Without Chaos, Enterprise Transformation and Executive Advisory.',
+    metaDescription: 'Three ways to engage SCHAZERIL CONSULTING: Conversation & Executive Dialogue, Enterprise Transformation Orchestration and Executive Advisory.',
     navActive: '/transform',
     heroCaps: 'Transform · How we help',
     heroTitle: 'From understanding',

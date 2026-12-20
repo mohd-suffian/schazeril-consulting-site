@@ -533,3 +533,22 @@ textarea{min-height:130px;resize:vertical}
 /* founder key impact: four figures on one line */
 .stats.compact b{font-size:46px;white-space:nowrap}
 @media (max-width:900px){.stats.compact b{font-size:38px}}
+
+/* 20 Dec 2026 feedback */
+sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;letter-spacing:0;font-weight:inherit}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.books.two{grid-template-columns:1fr 1fr}
+.book .soon,.book-modal .soon{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--gold);border-radius:999px;font-size:10.5px;letter-spacing:.12em;color:var(--gold);vertical-align:middle}
+.ocard .kind{font-size:13px;font-weight:600;color:var(--slate);margin-top:12px}
+.offer.two{grid-template-columns:110px 1fr}
+.offer.two > div:last-child{max-width:760px}
+.offer.two p + p{margin-top:14px}
+.offer ul.engagements{margin:16px 0 18px 20px}
+.offer ul.engagements li{margin:10px 0;font-size:16px}
+.intro .copy{font-size:17.5px;margin-top:18px;max-width:760px;line-height:1.8}
+.intro .copy.strong{font-weight:600;color:var(--navy)}
+.exo .copy{margin-top:16px;max-width:620px;line-height:1.75}
+.navy .exo .copy{color:#c9d1e3}
+.navy .exo .copy.strong{color:var(--white);font-weight:600}
+@media (max-width:1024px){.offer.two{grid-template-columns:1fr}}
+@media (max-width:640px){.stats.three,.books.two{grid-template-columns:1fr}}

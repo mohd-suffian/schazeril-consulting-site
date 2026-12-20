@@ -77,12 +77,12 @@ export default async function FounderPage() {
               <p>OPTIMAL Group of Companies</p>
             </div>
             <div className="st">
-              <div className="yr">2012 to 2016</div>
+              <div className="yr">2012 to 2018</div>
               <h3>Head, Operational Excellence Management System (OeXMS)</h3>
               <p>PETRONAS Chemicals Group Berhad. Directed OeXMS implementation across 9 manufacturing sites.</p>
             </div>
             <div className="st">
-              <div className="yr">2017 to 2021</div>
+              <div className="yr">2018 to 2021</div>
               <h3>Lead Design Change, Transformation</h3>
               <p>PETRONAS Chemicals Group Berhad. Led transformation design across PCGB and PETRONAS Downstream.</p>
             </div>
@@ -113,7 +113,7 @@ export default async function FounderPage() {
             <div className="box">
               <div className="caps">Universiti Teknologi PETRONAS</div>
               <h3>Master of Philosophy (Management)</h3>
-              <p>In progress since 2020, expected 2026.</p>
+              <p>Since 2020, expected 2027.</p>
             </div>
             <div className="box">
               <div className="caps">Northwestern University, Illinois, USA</div>

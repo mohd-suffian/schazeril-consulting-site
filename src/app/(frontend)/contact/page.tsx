@@ -38,7 +38,7 @@ export default async function ContactPage() {
             </div>
             <div className="cline">
               <b>LinkedIn</b>
-              <a href={s.linkedinCompany} target="_blank" rel="noopener">SCHAZERIL CONSULTING</a>
+              <a href={s.linkedinFounder} target="_blank" rel="noopener">Schazeril Shamsuddin</a>
             </div>
             <div className="cline"><b>Office</b><span>{s.office}</span></div>
           </div>

@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 
-import { getSettings } from '@/lib/content'
+import { getPodcasts, getSettings } from '@/lib/content'
+import { Tm } from './Tm'
 
 export async function Footer() {
   const s = await getSettings()
   const tagline = s.footerTagline.split('\n')
+  const hasPodcasts = (await getPodcasts()).length > 0
   return (
     <footer className="site-footer">
       <div className="ftop">
@@ -19,7 +21,7 @@ export async function Footer() {
               {tagline.map((line, i) => (
                 <Fragment key={i}>
                   {i > 0 && <br />}
-                  {line}
+                  <Tm text={line} />
                 </Fragment>
               ))}
             </p>
@@ -29,7 +31,7 @@ export async function Footer() {
             <ul>
               <li><Link href="/ideas">Executive Insights</Link></li>
               <li><Link href="/ideas/books">Books</Link></li>
-              <li><Link href="/ideas/podcasts">Video Podcasts</Link></li>
+              {hasPodcasts ? <li><Link href="/ideas/podcasts">Video Podcasts</Link></li> : null}
               <li><Link href="/diagnosis">Diagnosis</Link></li>
               <li><Link href="/dialogue">Dialogue</Link></li>
               <li><Link href="/transform">How We Help</Link></li>
@@ -41,7 +43,7 @@ export async function Footer() {
               <li><Link href="/about">About SC</Link></li>
               <li><Link href="/founder">Founder</Link></li>
               <li><Link href="/contact">Contact</Link></li>
-              <li><a href={s.linkedinCompany} target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href={s.linkedinFounder} target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
           </div>
           <div>

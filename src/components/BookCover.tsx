@@ -10,6 +10,10 @@ export type BookView = {
   sample: boolean
 }
 
+// A book without purchase links is shown as Coming soon (SC feedback, 20 Dec 2026).
+export const isComingSoon = (book: BookView) => book.purchaseLinks.length === 0
+
+
 // Real cover image when uploaded, otherwise the designed placeholder cover from V2.
 export function BookCover({ book, alt = false }: { book: BookView; alt?: boolean }) {
   if (book.coverUrl) {

@@ -53,26 +53,26 @@ export default async function AboutPage() {
       <section className="section paper" id="offerings">
         <div className="wrap">
           <div className="head">
-            <h2 className="h2">Three core offerings</h2>
-            <p className="lead">The ways organizations engage SC, from growth pains to enterprise transformation.</p>
+            <h2 className="h2">Three ways to engage</h2>
+            <p className="lead">Depending on the challenge, the scale of change and the support required.</p>
           </div>
           <div className="ocards">
             <Link className="ocard" href="/transform#o1">
               <span className="n">01</span>
-              <h3>Scaling Without Chaos</h3>
-              <p>For growing businesses where growth is outpacing the operating model.</p>
+              <h3>Conversation &amp; Executive Dialogue</h3>
+              <p>Understand the challenge. Challenge assumptions. Create clarity.</p>
               <span className="arrow-link">How we help</span>
             </Link>{' '}
             <Link className="ocard" href="/transform#o2">
               <span className="n">02</span>
-              <h3>Enterprise Transformation & Organizational Coherence</h3>
-              <p>For organizations navigating ERP, restructuring, M&A or major change.</p>
+              <h3>Enterprise Transformation Orchestration</h3>
+              <p>Plan, align and orchestrate organisation-wide change.</p>
               <span className="arrow-link">How we help</span>
             </Link>{' '}
             <Link className="ocard" href="/transform#o3">
               <span className="n">03</span>
-              <h3>Executive Advisory & Transformation Capability</h3>
-              <p>For leadership teams that need senior practitioner support.</p>
+              <h3>Executive Advisory</h3>
+              <p>An independent thinking partner for leaders.</p>
               <span className="arrow-link">How we help</span>
             </Link>
           </div>

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
-import { INSIGHT_CATEGORIES } from '@/collections/Insights'
+import { insightLabel } from '@/components/InsightsGrid'
+import { Tm } from '@/components/Tm'
 import { Closing } from '@/components/Closing'
 import { getInsight, hasBody, mediaOf } from '@/lib/content'
 
@@ -29,7 +30,7 @@ export default async function InsightPage({ params }: Props) {
   const insight = await getInsight(slug)
   if (!insight || !hasBody(insight.body)) notFound()
   const cover = mediaOf(insight.cover)
-  const label = insight.label || INSIGHT_CATEGORIES.find((c) => c.value === insight.category)?.label
+  const label = insightLabel(insight)
   return (
     <>
       <section className="phero2">
@@ -41,7 +42,7 @@ export default async function InsightPage({ params }: Props) {
             {label}
             {insight.sample ? <span className="sample">Sample</span> : null}
           </div>
-          <h1>{insight.title}</h1>
+          <h1><Tm text={insight.title} /></h1>
           <p className="lead">{insight.summary}</p>
           <p className="byline">
             Schazeril Shamsuddin · {dateFmt.format(new Date(insight.publishedDate))}
