@@ -316,9 +316,9 @@ export default async function HomePage() {
         </div>
         <div className="wrap">
           <div className="stats three">
-            <div><b>25+</b><span>Years of corporate experience</span></div>
-            <div><b>22</b><span>Years leading and designing transformation</span></div>
-            <div><b>2</b><span>Books authored on organizational change and performance</span></div>
+            <div><b>25+</b><strong className="unit">Years</strong><span>Corporate experience</span></div>
+            <div><b>22</b><strong className="unit">Years</strong><span>Leading and designing transformation</span></div>
+            <div><b>2</b><strong className="unit">Books</strong><span>Authored on organizational change and performance</span></div>
           </div>
         </div>
       </section>

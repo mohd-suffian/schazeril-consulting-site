@@ -28,6 +28,7 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Insights have an Order field (for example the issue number); lists show Order first, then newest first. Migration
   20261220_170723_insight_order adds the column; existing content is unchanged.
 - Home: Executive Insights introduction laid out in two columns, heading and lead on the left, text and closing line on the right.
+- Home stats follow SC's layout: number, unit (Years, Books) and a short label.
 - Footer: site version (for example v0.3.0) next to Powered by KL Tech; hovering it shows the build commit.
 
 ### Changed (phase 1 scope, SOW-2026-0001 v2.1, and SC feedback of 15 Nov 2026)
