@@ -568,3 +568,5 @@ sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;lette
 .fbar .fver{opacity:.6;margin-right:14px;padding-right:14px;border-right:1px solid #23305a;font-variant-numeric:tabular-nums}
 .stats .unit{display:block;margin-top:14px;font-size:15.5px;font-weight:600;color:var(--navy)}
 .stats .unit + span{margin-top:4px}
+.prose .btn-navy,.prose .btn-navy:hover{color:#fff;text-decoration:none}
+.prose .download{margin-top:44px}

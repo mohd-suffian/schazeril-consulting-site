@@ -163,6 +163,10 @@ export interface Insight {
     [k: string]: unknown;
   } | null;
   /**
+   * Optional. Shows a Download the full insight button on the article page.
+   */
+  pdf?: (number | null) | Media;
+  /**
    * Optional image at the top of the article.
    */
   cover?: (number | null) | Media;
@@ -468,6 +472,7 @@ export interface InsightsSelect<T extends boolean = true> {
   title?: T;
   summary?: T;
   body?: T;
+  pdf?: T;
   cover?: T;
   externalUrl?: T;
   slug?: T;

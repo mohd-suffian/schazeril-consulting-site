@@ -30,6 +30,9 @@ export default async function InsightPage({ params }: Props) {
   const insight = await getInsight(slug)
   if (!insight || !hasBody(insight.body)) notFound()
   const cover = mediaOf(insight.cover)
+  const pdf = mediaOf(insight.pdf)
+  // Outside link shown only when it points to another site (a relative link is the site's own file).
+  const outside = insight.externalUrl && /^https?:\/\//.test(insight.externalUrl) ? new URL(insight.externalUrl) : null
   const label = insightLabel(insight)
   return (
     <>
@@ -57,11 +60,23 @@ export default async function InsightPage({ params }: Props) {
             <img className="article-cover" src={cover.url} alt={cover.alt} />
           ) : null}
           {insight.body ? <RichText data={insight.body} /> : null}
-          {insight.externalUrl ? (
+          {pdf?.url ? (
+            <div className="download">
+              <div>
+                <div className="caps">Full insight</div>
+                <h3><Tm text={insight.title} /></h3>
+                <p>{insight.format ? `${insight.format}. ` : ''}Download the complete paper as a PDF.</p>
+              </div>
+              <a className="btn btn-navy" href={pdf.url} target="_blank" rel="noopener">
+                Download PDF{pdf.filesize ? ` (${Math.max(1, Math.round(pdf.filesize / 1024))} KB)` : ''}
+              </a>
+            </div>
+          ) : null}
+          {outside ? (
             <p className="note">
               Also published on{' '}
-              <a href={insight.externalUrl} target="_blank" rel="noopener">
-                {new URL(insight.externalUrl).hostname.replace(/^www\./, '')}
+              <a href={outside.href} target="_blank" rel="noopener">
+                {outside.hostname.replace(/^www\./, '')}
               </a>
               .
             </p>
