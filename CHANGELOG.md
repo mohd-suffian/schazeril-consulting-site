@@ -8,6 +8,7 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - American English: "organization-wide" on How We Help and About, "program" in the Executive Advisory text on How We Help.
 - Founder: MPhil reads "Master of Philosophy (Management) – In Progress", with no years.
 - Footer tagline is "Delivering High-Performance EXOSYSTEM™" only.
+- Books: the cover in the book pop-up keeps its proportions instead of being cut off at the sides.
 
 ### Changed (SC feedback of 20 Dec 2026)
 - Hidden until SC has content: client testimonials on Home, the SC | Outside-In, Articles and Research and Podcasts and

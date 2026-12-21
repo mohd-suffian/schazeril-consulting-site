@@ -505,6 +505,7 @@ textarea{min-height:130px;resize:vertical}
 .book-modal-inner{position:relative;display:flex;gap:36px;padding:44px}
 .book-modal-inner .copy{margin-top:14px}
 .book-modal-inner .cover,.book-modal-inner .cover-img{width:190px}
+.book-modal-inner .cover-img{align-self:flex-start}
 .modal-close{position:absolute;top:14px;right:18px;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:var(--slate)}
 .share{background:none;border:0;font:inherit;cursor:pointer;margin-top:22px;display:inline-block;color:var(--navy)}
 /* video */
