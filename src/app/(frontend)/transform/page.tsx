@@ -53,7 +53,7 @@ export default async function TransformPage() {
             <a className="ocard" href="#o2">
               <span className="n">02</span>
               <h3>Enterprise Transformation Orchestration</h3>
-              <p>Plan, align and orchestrate organisation-wide change.</p>
+              <p>Plan, align and orchestrate organization-wide change.</p>
               <span className="kind">Transformation-led engagement</span>
               <span className="arrow-link">Details</span>
             </a>
@@ -132,7 +132,7 @@ export default async function TransformPage() {
                   Whether dealing with organizational change, growth challenges, leadership issues or execution gaps, leaders have a trusted thinking partner to turn to when they need one.
                 </p>
                 <p>
-                  This is not a consulting project or a prescribed transformation programme. It is access to independent counsel, practical insights and constructive challenge when they matter most.
+                  This is not a consulting project or a prescribed transformation program. It is access to independent counsel, practical insights and constructive challenge when they matter most.
                 </p>
                 <div className="btns" style={{ marginTop: "22px" }}>
                   <Link className="arrow-link" href="/contact?topic=Advisory">Discuss this offering</Link>

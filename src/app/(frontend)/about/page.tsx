@@ -66,7 +66,7 @@ export default async function AboutPage() {
             <Link className="ocard" href="/transform#o2">
               <span className="n">02</span>
               <h3>Enterprise Transformation Orchestration</h3>
-              <p>Plan, align and orchestrate organisation-wide change.</p>
+              <p>Plan, align and orchestrate organization-wide change.</p>
               <span className="arrow-link">How we help</span>
             </Link>{' '}
             <Link className="ocard" href="/transform#o3">

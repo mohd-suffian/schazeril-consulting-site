@@ -112,8 +112,7 @@ export default async function FounderPage() {
           <div className="boxes">
             <div className="box">
               <div className="caps">Universiti Teknologi PETRONAS</div>
-              <h3>Master of Philosophy (Management)</h3>
-              <p>Since 2020, expected 2027.</p>
+              <h3>Master of Philosophy (Management) – In Progress</h3>
             </div>
             <div className="box">
               <div className="caps">Northwestern University, Illinois, USA</div>
