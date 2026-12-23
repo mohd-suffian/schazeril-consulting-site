@@ -10,6 +10,12 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Footer tagline is "Delivering High-Performance EXOSYSTEM™" only.
 - Books: the cover in the book pop-up keeps its proportions instead of being cut off at the sides.
 
+### Changed (SC Dialogue copy, 23 Dec 2026)
+- Dialogue page rewritten from SC's "SC Webpage - Dialogue Page copy.docx": new banner ("Creating Space for Better
+  Conversations."), three ways to engage (Scaling Without Chaos, Transformation That Sticks, Book Dialogues), who
+  should engage, and a "Start a Dialogue" closing. The sample sessions, photo slots and Formats section are removed.
+- Closing call to action takes optional wording per page; the default is unchanged.
+
 ### Changed (staging clean-up, 23 Dec 2026)
 - How We Help: Our approach section re-laid out to read in order: intro, the four EXOSYSTEM elements across the full
   width, then how they work together beside the three points. Copy unchanged.

@@ -7,7 +7,7 @@ const checks = [
   ['/ideas/books/enough-change', 'book-modal'],
   ['/ideas/podcasts', 'Video Podcasts'],
   ['/diagnosis', 'Diagnosis'],
-  ['/dialogue', 'Dialogue'],
+  ['/dialogue', 'Three ways to engage'],
   ['/transform', 'Three ways to move forward'],
   ['/transform/capability', 'Flagship integrated programs'],
   ['/about', 'Three ways to engage'],

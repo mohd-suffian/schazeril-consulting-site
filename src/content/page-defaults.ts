@@ -68,12 +68,12 @@ export const pageDefaults = {
   dialogue: {
     route: '/dialogue',
     metaTitle: `Dialogue | ${BRAND}`,
-    metaDescription: 'Scaling Without Chaos Executive Dialogue: a space for business owners, CEOs and senior leaders to examine growth, complexity and transformation.',
+    metaDescription: 'SC Dialogues: facilitated conversations for business owners, executives and leadership teams. Scaling Without Chaos, Transformation That Sticks and Book Dialogues.',
     navActive: '/dialogue',
     heroCaps: 'Dialogue',
-    heroTitle: 'Conversations',
-    heroTitleEm: 'that matter.',
-    heroLead: 'A space for business owners, CEOs and senior leaders to examine the realities of growth, organizational complexity and transformation.',
+    heroTitle: 'Creating Space for',
+    heroTitleEm: 'Better Conversations.',
+    heroLead: 'Sometimes, the most valuable step toward improving an organization is to pause, question what we have always assumed and look at things differently.',
   },
   transform: {
     route: '/transform',

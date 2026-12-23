@@ -597,3 +597,6 @@ sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;lette
 .approach-body .copy:first-child{margin-top:0}
 @media (max-width:1024px){.dims.four{grid-template-columns:1fr 1fr}.approach-intro,.approach-body{grid-template-columns:1fr;gap:16px 0}.approach-body{gap:40px}}
 @media (max-width:640px){.dims.four{grid-template-columns:1fr}}
+
+/* Dialogue page (SC copy, 23 Dec 2026) */
+.offer .inspired{font-size:15px;color:var(--gold);letter-spacing:.02em;margin:-4px 0 12px}
