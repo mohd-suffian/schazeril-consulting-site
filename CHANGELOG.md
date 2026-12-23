@@ -10,6 +10,12 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Footer tagline is "Delivering High-Performance EXOSYSTEM™" only.
 - Books: the cover in the book pop-up keeps its proportions instead of being cut off at the sides.
 
+### Changed (staging clean-up, 23 Dec 2026)
+- Dialogue: the sample upcoming sessions and the photo placeholders are hidden until SC supplies dates and photos; the
+  Scaling Without Chaos section runs full width meanwhile. The link to Capability Development moved under Formats.
+- Ideas: the note about Sample items shows only when a Sample item is published.
+- Books: a book without purchase links reads "Read the synopsis" instead of "Synopsis and where to buy".
+
 ### Added (SC direction of 22 Dec 2026)
 - Capability Development and Learning Programs page at /transform/capability: SC's philosophy (Leadership, Organization,
   Individual), three flagship integrated programs, five focused modules and customized learning pathways. Each program

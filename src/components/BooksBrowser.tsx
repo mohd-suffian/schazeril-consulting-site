@@ -37,7 +37,7 @@ export function BooksBrowser({ books }: { books: BookView[] }) {
               </span>
               <span className="h3">{book.title}</span>
               {book.subtitle ? <span className="sub">{book.subtitle}</span> : null}
-              <span className="arrow-link">Synopsis and where to buy</span>
+              <span className="arrow-link">{isComingSoon(book) ? 'Read the synopsis' : 'Synopsis and where to buy'}</span>
             </span>
           </button>
         ))}

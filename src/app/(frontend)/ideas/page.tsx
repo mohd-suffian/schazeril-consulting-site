@@ -45,9 +45,11 @@ export default async function IdeasPage() {
             ))}
           </div>
           <InsightsGrid items={insights} />
-          <p className="note" style={{ marginTop: "26px" }}>
-            Items marked Sample are placeholders until SC's own content is published.
-          </p>
+          {insights.some((i) => i.sample) ? (
+            <p className="note" style={{ marginTop: "26px" }}>
+              Items marked Sample are placeholders until SC&apos;s own content is published.
+            </p>
+          ) : null}
         </div>
       </section>
       <section className="section paper" id="books">
