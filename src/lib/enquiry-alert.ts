@@ -1,3 +1,4 @@
+import { button, C, emailShell, esc, FONT, oneLine } from './email-html'
 import { interestLabel } from './interests'
 import { alertRecipients, sendMail } from './mail'
 
@@ -12,12 +13,6 @@ export type AlertEnquiry = {
   createdAt?: string | null
 }
 
-const oneLine = (v: unknown, max = 160) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max)
-
-// Everything the visitor typed goes through esc() before it reaches the HTML.
-const esc = (v: unknown) =>
-  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-
 export function malaysiaTime(iso?: string | null): string {
   const d = iso ? new Date(iso) : new Date()
   return (
@@ -31,17 +26,6 @@ export function malaysiaTime(iso?: string | null): string {
       minute: '2-digit',
     }).format(d) + ' (Malaysia time)'
   )
-}
-
-// SC brand, from the site's style.css. Email clients need inline styles and tables.
-const C = { navy: '#14234f', gold: '#a8874c', paper: '#f7f4ee', line: '#ddd7cb', ink: '#151a26', text: '#3b4150', slate: '#5b6676' }
-const FONT = 'Arial,Helvetica,sans-serif'
-const SERIF = "Georgia,'Times New Roman',serif"
-
-function button(href: string, label: string, primary: boolean) {
-  const bg = primary ? C.navy : '#ffffff'
-  const fg = primary ? '#ffffff' : C.navy
-  return `<td style="padding:0 10px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${bg}" style="border:1.5px solid ${C.navy};border-radius:999px"><a href="${esc(href)}" style="display:inline-block;padding:11px 22px;font-family:${FONT};font-size:14px;font-weight:bold;color:${fg};text-decoration:none;border-radius:999px">${esc(label)}</a></td></tr></table></td>`
 }
 
 export function buildEnquiryAlert(e: AlertEnquiry) {
@@ -91,19 +75,12 @@ export function buildEnquiryAlert(e: AlertEnquiry) {
     )
     .join('')
   const messageHtml = message ? esc(message).replace(/\r?\n/g, '<br>') : `<span style="color:${C.slate}">No message.</span>`
-  const preheader = esc(oneLine(`${name}${company ? `, ${company}` : ''}: ${message || interest}`, 110))
 
-  const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:${C.paper}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${preheader}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.paper}"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ${C.line};border-radius:10px;overflow:hidden">
-<tr><td bgcolor="${C.navy}" style="padding:22px 28px">
-<div style="font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:3px;color:#d8c39a">SCHAZERIL CONSULTING</div>
-<div style="font-family:${SERIF};font-size:26px;line-height:32px;color:#ffffff;margin-top:6px">New website inquiry</div>
-</td></tr>
-<tr><td style="padding:26px 28px 6px">
+  const html = emailShell({
+    title: subject,
+    heading: 'New website inquiry',
+    preheader: oneLine(`${name}${company ? `, ${company}` : ''}: ${message || interest}`, 110),
+    body: `<tr><td style="padding:26px 28px 6px">
 <p style="margin:0 0 18px;font-family:${FONT};font-size:16px;line-height:24px;color:${C.text}"><strong style="color:${C.ink}">${esc(name)}</strong>${company ? ` from <strong style="color:${C.ink}">${esc(company)}</strong>` : ''} is interested in <strong style="color:${C.ink}">${esc(interest)}</strong>.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rowHtml}</table>
 </td></tr>
@@ -115,9 +92,8 @@ export function buildEnquiryAlert(e: AlertEnquiry) {
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${button(replyHref, `Reply to ${firstName}`, true)}${button(admin, 'Open in admin', false)}</tr></table>
 </td></tr>
 <tr><td style="padding:14px 28px 22px;border-top:1px solid ${C.line};font-family:${FONT};font-size:12px;line-height:18px;color:${C.slate}">Pressing Reply in your email app also answers ${esc(firstName)} directly. Sent by the SCHAZERIL CONSULTING website.</td></tr>
-</table>
-</td></tr></table>
-</body></html>`
+`,
+  })
 
   return { subject, text, html }
 }

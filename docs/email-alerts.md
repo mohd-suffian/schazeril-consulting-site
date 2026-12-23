@@ -24,6 +24,17 @@ Recipients by environment:
 - Staging: `ENQUIRY_ALERT_TO=hello@kltech.my` only, so SC never gets test inquiries.
 - Production at go-live: `ENQUIRY_ALERT_TO=schaz@schazerilconsulting.com,hello@kltech.my`. Remove hello@kltech.my at handover.
 
+## Thank-you email to the sender
+
+Optional, set in the admin: Site settings > Thank-you email to the sender. A tick box turns it on, and the subject
+and message can be edited there. The message is plain text with `{firstName}`, `{topic}` and `{phone}` filled in.
+It uses the same sending setup as the alerts. Off by default.
+
+- It never repeats the visitor's message, so a stranger's address typed into the form gets nothing harmful.
+- Limits: one per email address, three per sender IP and thirty in total, per hour (in memory, reset on restart).
+- Replies go to SC's public email from Site settings.
+- Keep it off while the sender is noreply-sc@kltech.my. Turn it on once mail goes out as noreply@schazerilconsulting.com.
+
 ## Stage 1 (interim): Google Workspace SMTP relay, sender noreply-sc@kltech.my
 
 No cost: an alias on an existing user and the relay are part of the Workspace plan.

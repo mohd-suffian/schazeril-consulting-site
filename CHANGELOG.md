@@ -10,6 +10,7 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 ### Added (inquiry email alerts)
 - Each new inquiry from the Start a Conversation form is emailed to the addresses in `ENQUIRY_ALERT_TO`, with readable labels, Malaysia time, the visitor as Reply-To and a link to the inquiry in the admin.
 - The alert is a branded HTML email (navy header, details table, message panel, Reply and Open in admin buttons) with a plain-text version for email apps that show text only.
+- Optional thank-you email to the person who sent the form, switched on and worded in the admin (Site settings > Thank-you email to the sender). Off by default. It never repeats their message, and is limited to one per address and three per IP an hour. Replies go to SC's public email.
 - The email is sent after the visitor sees the thank-you message, and a mail failure never loses the inquiry.
 - Two ways to send, chosen in the server `.env`: SMTP (interim, Google Workspace relay as noreply-sc@kltech.my) or Microsoft Graph (final, noreply@schazerilconsulting.com in SC's Microsoft 365). Setup in docs/email-alerts.md.
 

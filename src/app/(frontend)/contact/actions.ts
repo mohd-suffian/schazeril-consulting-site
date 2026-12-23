@@ -1,8 +1,10 @@
 'use server'
 
+import { headers } from 'next/headers'
 import { after } from 'next/server'
 
-import { payloadClient } from '@/lib/content'
+import { sendConfirmation } from '@/lib/confirmation-email'
+import { getSettings, payloadClient } from '@/lib/content'
 import { sendEnquiryAlert } from '@/lib/enquiry-alert'
 import { INTEREST_OPTIONS } from '@/lib/interests'
 
@@ -38,8 +40,14 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
         message: field(fd, 'message', 5000),
       },
     })
-    // Email SC after the reply is sent, so a slow mail server never slows the form.
-    after(() => sendEnquiryAlert(doc))
+    // Emails go out after the reply is sent, so a slow mail server never slows the form.
+    const h = await headers()
+    const ip = (h.get('x-forwarded-for') || '').split(',')[0].trim() || h.get('x-real-ip') || ''
+    after(async () => {
+      await sendEnquiryAlert(doc)
+      const [global, settings] = await Promise.all([payload.findGlobal({ slug: 'site-settings', depth: 0 }), getSettings()])
+      await sendConfirmation(doc, ip, global.confirmationEmail ?? {}, { email: settings.email, phone: settings.phoneDisplay })
+    })
     return { status: 'ok' }
   } catch (err) {
     console.error('Inquiry could not be saved', err instanceof Error ? err.message : err)

@@ -4,6 +4,7 @@ import * as migration_20261218_235548_phase1_sow_pages from './20261218_235548_p
 import * as migration_20261220_170723_insight_order from './20261220_170723_insight_order';
 import * as migration_20261220_174422_insight_pdf from './20261220_174422_insight_pdf';
 import * as migration_20261223_040551_capability_page from './20261223_040551_capability_page';
+import * as migration_20261223_173506_confirmation_email from './20261223_173506_confirmation_email';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261223_040551_capability_page.up,
     down: migration_20261223_040551_capability_page.down,
-    name: '20261223_040551_capability_page'
+    name: '20261223_040551_capability_page',
+  },
+  {
+    up: migration_20261223_173506_confirmation_email.up,
+    down: migration_20261223_173506_confirmation_email.down,
+    name: '20261223_173506_confirmation_email'
   },
 ];

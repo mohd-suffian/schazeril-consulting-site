@@ -663,6 +663,23 @@ export interface SiteSetting {
    * From SC's Google Analytics property. Leave empty to turn analytics off.
    */
   gaMeasurementId?: string | null;
+  /**
+   * Optional email to the person who sends the Start a Conversation form. It never repeats their message. Each address gets at most one per hour.
+   */
+  confirmationEmail?: {
+    /**
+     * Off: no email to the sender. SC still gets the inquiry alert either way.
+     */
+    enabled?: boolean | null;
+    /**
+     * Leave empty to use the built-in subject.
+     */
+    subject?: string | null;
+    /**
+     * Plain text. Leave a blank line between paragraphs. You can use {firstName}, {topic} and {phone}; they are filled in for each sender. Leave empty to use the built-in message shown here.
+     */
+    message?: string | null;
+  };
   starterContentLoaded?: boolean | null;
   starterContentVersion?: number | null;
   updatedAt?: string | null;
@@ -683,6 +700,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   footerTagline?: T;
   advisoryOnePager?: T;
   gaMeasurementId?: T;
+  confirmationEmail?:
+    | T
+    | {
+        enabled?: T;
+        subject?: T;
+        message?: T;
+      };
   starterContentLoaded?: T;
   starterContentVersion?: T;
   updatedAt?: T;
