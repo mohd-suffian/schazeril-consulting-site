@@ -96,7 +96,7 @@ export default async function IdeasPage() {
             <div className="dim">
               <small>03</small>
               <b>Decision Authority</b>
-              <p>Who decides what, at which level, so decisions stop queueing at the top.</p>
+              <p>Who decides what, at which level, so decisions stop queuing at the top.</p>
             </div>
             <div className="dim">
               <small>04</small>

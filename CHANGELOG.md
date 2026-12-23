@@ -15,6 +15,7 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
   Conversations."), three ways to engage (Scaling Without Chaos, Transformation That Sticks, Book Dialogues), who
   should engage, and a "Start a Dialogue" closing. The sample sessions, photo slots and Formats section are removed.
 - Closing call to action takes optional wording per page; the default is unchanged.
+- "queueing" changed to the more common American "queuing" on Home, Ideas and How We Help.
 
 ### Changed (staging clean-up, 23 Dec 2026)
 - How We Help: Our approach section re-laid out to read in order: intro, the four EXOSYSTEM elements across the full

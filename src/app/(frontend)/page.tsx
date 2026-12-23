@@ -132,7 +132,7 @@ export default async function HomePage() {
             <div className="dim">
               <small>03</small>
               <b>Decision Authority</b>
-              <p>Who decides what, at which level, so decisions stop queueing at the top.</p>
+              <p>Who decides what, at which level, so decisions stop queuing at the top.</p>
             </div>
             <div className="dim">
               <small>04</small>
@@ -208,7 +208,7 @@ export default async function HomePage() {
             </div>
             <div className="lm">
               <h3>Decisions that move.</h3>
-              <div className="row less"><b>Less</b><span>Decisions queueing at the top</span></div>
+              <div className="row less"><b>Less</b><span>Decisions queuing at the top</span></div>
               <div className="row more">
                 <b>More</b>
                 <span>Clear decision authority and stronger executive decisions</span>
