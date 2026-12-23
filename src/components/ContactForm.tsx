@@ -5,16 +5,9 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense, useActionState } from 'react'
 
 import { submitEnquiry, type EnquiryState } from '@/app/(frontend)/contact/actions'
+import { INTEREST_OPTIONS } from '@/lib/interests'
 
-// Values are stored on enquiries, so keep them stable; labels follow the offer names from SC's 20 Dec 2026 feedback.
-const OPTIONS = [
-  ['General', 'A general conversation'],
-  ['OED', 'Organizational Effectiveness Diagnosis (OED)'],
-  ['Dialogue', 'Conversation & Executive Dialogue'],
-  ['Transform', 'Enterprise Transformation Orchestration'],
-  ['Advisory', 'Executive Advisory'],
-  ['Program', 'A capability program'],
-] as const
+const OPTIONS = INTEREST_OPTIONS
 
 export function ContactForm() {
   return (

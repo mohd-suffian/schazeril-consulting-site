@@ -1,10 +1,14 @@
 'use server'
 
+import { after } from 'next/server'
+
 import { payloadClient } from '@/lib/content'
+import { sendEnquiryAlert } from '@/lib/enquiry-alert'
+import { INTEREST_OPTIONS } from '@/lib/interests'
 
 export type EnquiryState = { status: 'idle' | 'ok' | 'error'; message?: string }
 
-const INTERESTS = ['General', 'OED', 'Dialogue', 'Transform', 'Program', 'Advisory']
+const INTERESTS: readonly string[] = INTEREST_OPTIONS.map(([v]) => v)
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const field = (fd: FormData, name: string, max: number) => String(fd.get(name) ?? '').trim().slice(0, max)
@@ -22,7 +26,7 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
 
   try {
     const payload = await payloadClient()
-    await payload.create({
+    const doc = await payload.create({
       collection: 'enquiries',
       overrideAccess: true,
       data: {
@@ -34,6 +38,8 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
         message: field(fd, 'message', 5000),
       },
     })
+    // Email SC after the reply is sent, so a slow mail server never slows the form.
+    after(() => sendEnquiryAlert(doc))
     return { status: 'ok' }
   } catch (err) {
     console.error('Inquiry could not be saved', err instanceof Error ? err.message : err)

@@ -4,6 +4,11 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Added (inquiry email alerts)
+- Each new inquiry from the Start a Conversation form is emailed to the addresses in `ENQUIRY_ALERT_TO`, with readable labels, Malaysia time, the visitor as Reply-To and a link to the inquiry in the admin.
+- The email is sent after the visitor sees the thank-you message, and a mail failure never loses the inquiry.
+- Two ways to send, chosen in the server `.env`: SMTP (interim, Google Workspace relay as noreply-sc@kltech.my) or Microsoft Graph (final, noreply@schazerilconsulting.com in SC's Microsoft 365). Setup in docs/email-alerts.md.
+
 ### Changed (SC confirmations of 21 Dec 2026)
 - American English: "organization-wide" on How We Help and About, "program" in the Executive Advisory text on How We Help.
 - Founder: MPhil reads "Master of Philosophy (Management) – In Progress", with no years.

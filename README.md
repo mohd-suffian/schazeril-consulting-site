@@ -94,7 +94,7 @@ GitHub settings needed (repo > Settings):
 
 1. Install Docker Engine and the Compose plugin. Take a server snapshot first.
 2. `mkdir -p /srv/sc-web/staging` (or `production`), copy `deploy/compose.yaml` into it and `deploy/deploy.sh` to `/srv/sc-web/deploy.sh`.
-3. Create `.env` there with `chmod 600`: `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL`, `APP_PORT`.
+3. Create `.env` there with `chmod 600`: `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL`, `APP_PORT`, plus the inquiry email alert settings in [docs/email-alerts.md](docs/email-alerts.md).
 4. Log in to GHCR with a read-only token: `docker login ghcr.io`.
 5. Nginx proxies the domain to `127.0.0.1:$APP_PORT`, with a Let's Encrypt certificate.
 6. Backups: nightly `pg_dump` and the `media` volume to off-site storage (restic), per the DevOps standard.
