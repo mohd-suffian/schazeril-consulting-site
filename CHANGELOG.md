@@ -16,6 +16,7 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
   should engage, and a "Start a Dialogue" closing. The sample sessions, photo slots and Formats section are removed.
 - Closing call to action takes optional wording per page; the default is unchanged.
 - "queueing" changed to the more common American "queuing" on Home, Ideas and How We Help.
+- Pipeline: the check job fetches full history so the secret scan works when a push has more than one commit.
 
 ### Changed (staging clean-up, 23 Dec 2026)
 - How We Help: Our approach section re-laid out to read in order: intro, the four EXOSYSTEM elements across the full
