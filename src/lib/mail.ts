@@ -16,7 +16,7 @@ import nodemailer, { type Transporter } from 'nodemailer'
 
 const TIMEOUT_MS = 8000
 
-export type Mail = { to: string[]; subject: string; text: string; replyTo?: string }
+export type Mail = { to: string[]; subject: string; text: string; html?: string; replyTo?: string }
 export type Transport = 'graph' | 'smtp' | 'none'
 
 export function mailTransport(): Transport {
@@ -73,7 +73,7 @@ async function sendGraph(mail: Mail): Promise<boolean> {
     body: JSON.stringify({
       message: {
         subject: mail.subject,
-        body: { contentType: 'Text', content: mail.text },
+        body: mail.html ? { contentType: 'HTML', content: mail.html } : { contentType: 'Text', content: mail.text },
         toRecipients: mail.to.map((address) => ({ emailAddress: { address } })),
         ...(mail.replyTo ? { replyTo: [{ emailAddress: { address: mail.replyTo } }] } : {}),
       },
@@ -120,6 +120,7 @@ async function sendSmtp(mail: Mail): Promise<boolean> {
     replyTo: mail.replyTo,
     subject: mail.subject,
     text: mail.text,
+    html: mail.html,
   })
   return true
 }
