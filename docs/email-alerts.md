@@ -119,6 +119,15 @@ MS_CLIENT_SECRET=<secret value>
 
 Restart, send a test inquiry, then remove the `noreply-sc` alias in Google Admin.
 
+### Sender photo (optional, after stage 2)
+
+Gmail's brand logo next to a sender comes from BIMI: DMARC at quarantine or reject, a VMC or CMC logo certificate
+(roughly USD 1,000 to 3,000 a year; a CMC needs the logo in public use on the domain for 12 months) and a DNS record.
+Not worth it for SC now. Free options once mail goes out as noreply@schazerilconsulting.com:
+
+- Microsoft 365 admin center: set the SC logo as the photo of the noreply@ shared mailbox. Outlook shows it for mail inside SC's organization, so on the alerts.
+- A free Google account created with the address noreply@schazerilconsulting.com, with the SC logo as its photo. Gmail often shows it to Gmail recipients. Not guaranteed by Google.
+
 ## Go-live check
 
 After adding schaz@ to `ENQUIRY_ALERT_TO` on production, send one test inquiry and ask Schazeril to confirm it reached

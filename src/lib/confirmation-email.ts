@@ -78,7 +78,7 @@ export async function sendConfirmation(
   }
   try {
     const { subject, text, html } = buildConfirmation(e, settings, contact.phone)
-    await sendMail({ to: [email], replyTo: contact.email, subject, text, html })
+    await sendMail({ to: [email], replyTo: contact.email, fromName: 'SCHAZERIL CONSULTING', subject, text, html })
   } catch (err) {
     console.error(`Thank-you email not sent for inquiry ${e.id}:`, err instanceof Error ? err.message : 'unknown error')
   }
