@@ -4,6 +4,9 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Changed (SC feedback of 23 Dec 2026)
+- Capability Development: each program shows its primary focus (Leadership, Organization or Individual) as a small tag, with a key above the flagship programs.
+
 ### Added (inquiry email alerts)
 - Each new inquiry from the Start a Conversation form is emailed to the addresses in `ENQUIRY_ALERT_TO`, with readable labels, Malaysia time, the visitor as Reply-To and a link to the inquiry in the admin.
 - The email is sent after the visitor sees the thank-you message, and a mail failure never loses the inquiry.

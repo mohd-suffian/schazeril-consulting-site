@@ -16,7 +16,7 @@ const PHILOSOPHY = [
 const FLAGSHIPS = [
   {
     n: '01',
-    area: 'Leadership',
+    area: 'Leadership' as Area,
     title: 'Leading for Organizational Performance',
     sub: 'From strategic ambition to organizational results.',
     for: 'For CEOs, C-suite executives, business owners and senior leadership teams.',
@@ -25,7 +25,7 @@ const FLAGSHIPS = [
   },
   {
     n: '02',
-    area: 'Organization',
+    area: 'Organization' as Area,
     title: 'Transformation Orchestration & Excellence',
     sub: 'Building a Transformation Office that delivers.',
     for: 'For Transformation Office leaders, managers and practitioners.',
@@ -34,7 +34,7 @@ const FLAGSHIPS = [
   },
   {
     n: '03',
-    area: 'Individual',
+    area: 'Individual' as Area,
     title: 'Future-Ready Talent',
     sub: 'Preparing the next generation to navigate work, money and life with confidence.',
     for: null,
@@ -50,6 +50,21 @@ const MODULES = [
   ['Future-Enabled Me', 'Individual'],
   ['Finance Without Chaos', 'Individual'],
 ] as const
+
+// Primary focus of each program, as a small tag (SC feedback, 23 Dec 2026).
+type Area = 'Leadership' | 'Organization' | 'Individual'
+
+function Focus({ area }: { area: Area }) {
+  return <span className={`focus focus-${area.toLowerCase()}`}>{area}</span>
+}
+
+function FocusKey() {
+  return (
+    <p className="focus-key">
+      Each program is tagged by its primary focus: <Focus area="Leadership" /> <Focus area="Organization" /> <Focus area="Individual" />
+    </p>
+  )
+}
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata(KEY)
@@ -91,11 +106,17 @@ export default async function CapabilityPage() {
       </section>
       <section className="section paper" id="flagship">
         <div className="wrap">
-          <div className="head"><h2 className="h2">Flagship integrated programs</h2></div>
+          <div className="head">
+            <h2 className="h2">Flagship integrated programs</h2>
+            <FocusKey />
+          </div>
           <div className="boxes flagships">
             {FLAGSHIPS.map((f) => (
               <div className="box flagship" key={f.n}>
-                <div className="caps">Flagship {f.n} · {f.area}</div>
+                <div className="flagship-top">
+                  <div className="caps">Flagship {f.n}</div>
+                  <Focus area={f.area} />
+                </div>
                 <h3>{f.title}</h3>
                 <p className="for">{f.sub}</p>
                 {f.for ? <p>{f.for}</p> : null}
@@ -122,7 +143,7 @@ export default async function CapabilityPage() {
             {MODULES.map(([name, area]) => (
               <li key={name}>
                 <span>{name}</span>
-                <span className="caps">{area}</span>
+                <Focus area={area} />
               </li>
             ))}
           </ul>
