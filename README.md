@@ -41,6 +41,7 @@ legacy/               Static demos: v1, v2, coming soon page
 | Diagnosis | `/diagnosis` | OED introduction (beyond the SOW inventory, for SC approval) |
 | Dialogue | `/dialogue` | SWC Executive Dialogue (beyond the SOW inventory, for SC approval) |
 | Transform | `/transform` | How We Help: three core offerings, one-pager PDF |
+| Capability Development | `/transform/capability` | Flagship programs, focused modules, custom pathways (beyond the SOW inventory, for SC approval) |
 | Footer | `/about`, `/founder`, `/contact`, `/privacy`, `/terms`, `/confidentiality` | Supporting pages |
 
 ## What the CMS edits (hybrid)

@@ -10,6 +10,14 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Footer tagline is "Delivering High-Performance EXOSYSTEM™" only.
 - Books: the cover in the book pop-up keeps its proportions instead of being cut off at the sides.
 
+### Added (SC direction of 22 Dec 2026)
+- Capability Development and Learning Programs page at /transform/capability: SC's philosophy (Leadership, Organization,
+  Individual), three flagship integrated programs, five focused modules and customized learning pathways. Each program
+  links to a Contact inquiry; program detail pages stay deferred under the SOW. Page copy (SEO and banner) is editable
+  in the CMS; migration 20261223_040551_capability_page adds the page to Page copy, existing content is unchanged.
+- How We Help: the old programs section is replaced by a link to the new page. Footer and the Dialogue page link to it;
+  the old /programme-transformation-orchestration-lab address now redirects there.
+
 ### Changed (SC feedback of 20 Dec 2026)
 - Hidden until SC has content: client testimonials on Home, the SC | Outside-In, Articles and Research and Podcasts and
   Videos insight categories (filters and cards), the video podcasts card and the Video Podcasts footer link (both return

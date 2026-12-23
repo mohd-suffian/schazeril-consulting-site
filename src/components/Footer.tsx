@@ -41,6 +41,7 @@ export async function Footer() {
               <li><Link href="/diagnosis">Diagnosis</Link></li>
               <li><Link href="/dialogue">Dialogue</Link></li>
               <li><Link href="/transform">How We Help</Link></li>
+              <li><Link href="/transform/capability">Capability Development</Link></li>
             </ul>
           </div>
           <div>

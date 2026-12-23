@@ -9,6 +9,7 @@ const checks = [
   ['/diagnosis', 'Diagnosis'],
   ['/dialogue', 'Dialogue'],
   ['/transform', 'Three ways to move forward'],
+  ['/transform/capability', 'Flagship integrated programs'],
   ['/about', 'Three ways to engage'],
   ['/founder', 'Schazeril Shamsuddin'],
   ['/contact', 'Send inquiry'],

@@ -85,6 +85,17 @@ export const pageDefaults = {
     heroTitleEm: 'to action.',
     heroLead: 'Three ways to strengthen how your organization works, delivered by senior practitioners who stay close to the work.',
   },
+  capability: {
+    route: '/transform/capability',
+    metaTitle: `Capability Development and Learning Programs | ${BRAND}`,
+    metaDescription:
+      'SC develops leaders, strengthens organizational capabilities and prepares people for the evolving demands of work, through flagship programs, focused modules and customized learning pathways.',
+    navActive: '/transform',
+    heroCaps: 'Transform · Capability development',
+    heroTitle: 'Building the Capabilities to',
+    heroTitleEm: 'Perform, Adapt and Grow.',
+    heroLead: 'We develop leaders, strengthen organizational capabilities and prepare people for the evolving demands of work.',
+  },
   about: {
     route: '/about',
     metaTitle: `About SC | ${BRAND}`,

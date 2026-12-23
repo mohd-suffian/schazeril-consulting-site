@@ -571,3 +571,17 @@ sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;lette
 .stats .unit + span{margin-top:4px}
 .prose .btn-navy,.prose .btn-navy:hover{color:#fff;text-decoration:none}
 .prose .download{margin-top:44px}
+
+/* capability development page (SC direction, 22 Dec 2026) */
+.flagship{display:flex;flex-direction:column}
+.flagship .for{font-weight:600;color:var(--ink);margin-bottom:8px}
+.flagship .keyareas{margin-top:18px;font-size:11px;color:var(--slate)}
+.flagship .chev{margin-top:4px;flex:1}
+.flagship .chev li{font-size:15px;padding:5px 0 5px 22px}
+.flagship .format{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.flagship .arrow-link{margin-top:14px;align-self:flex-start}
+.modules{list-style:none;border-top:2px solid var(--navy);max-width:860px}
+.modules li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.modules li > span:first-child{font-family:var(--serif);font-size:22px;color:var(--navy);line-height:1.3}
+.modules .caps{color:var(--gold);font-size:11px;flex:none}
+@media (max-width:640px){.modules li{flex-direction:column;align-items:flex-start;gap:4px}}

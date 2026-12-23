@@ -25,7 +25,7 @@ export default async function TransformPage() {
             <a href="#offerings">Three ways</a>
             <a href="#approach">Our approach</a>
             <a href="#engage">How we engage</a>
-            <a href="#programs">Programs</a>
+            <Link href="/transform/capability">Programs</Link>
           </nav>
         </div>
       </section>
@@ -246,59 +246,16 @@ export default async function TransformPage() {
       </section>
       <section className="section paper" id="programs">
         <div className="wrap">
-          <div className="head">
-            <h2 className="h2">Capability Development and Learning Programs</h2>
-            <p className="lead">
-              Executive programs, organizational labs and workshops designed to strengthen the organizational, leadership and workforce capabilities needed for sustained performance. They complement the three core offerings.
-            </p>
+          <div className="download" style={{ marginTop: 0 }}>
+            <div>
+              <div className="caps">Capability development</div>
+              <h3>Capability Development and Learning Programs</h3>
+              <p>
+                Flagship programs, focused modules and customized learning pathways for leaders, organizations and individuals.
+              </p>
+            </div>
+            <Link className="btn btn-navy" href="/transform/capability">Explore programs</Link>
           </div>
-          <div className="progs">
-            <Link className="prog" href="/contact?topic=Program">
-              <div className="top">
-                <span className="caps">Lab</span>
-                <span className="status">On request</span>
-              </div>
-              <h3>Transformation Orchestration Lab</h3>
-              <p>
-                Strengthening leadership capability to orchestrate and sustain enterprise transformation.
-              </p>
-              <span className="arrow-link">Inquire</span>
-            </Link>
-            <Link className="prog" href="/contact?topic=Program">
-              <div className="top">
-                <span className="caps">Lab</span>
-                <span className="status">On request</span>
-              </div>
-              <h3>Future-Ready Workforce</h3>
-              <p>
-                Developing the capabilities, roles and organizational conditions required for the future of work.
-              </p>
-              <span className="arrow-link">Inquire</span>
-            </Link>
-            <Link className="prog" href="/contact?topic=Program">
-              <div className="top">
-                <span className="caps">Program</span>
-                <span className="status">On request</span>
-              </div>
-              <h3>Enterprise AI Ethics: Understanding AI. Preserving Human Capability. Sustaining Organizational Resilience.</h3>
-              <p>
-                Understanding AI, preserving human judgment and capability, and ensuring responsible adoption, accountability and organizational resilience.
-              </p>
-              <span className="arrow-link">Inquire</span>
-            </Link>
-            <Link className="prog" href="/contact?topic=Program">
-              <div className="top">
-                <span className="caps">Program</span>
-                <span className="status">On request</span>
-              </div>
-              <h3>Beyond Individuals: Building Capability That Endures</h3>
-              <p>Developing talent, preparing successors and sustaining organizational performance.</p>
-              <span className="arrow-link">Inquire</span>
-            </Link>
-          </div>
-          <p className="note" style={{ marginTop: "24px" }}>
-            The portfolio grows over time. Ask SC about current programs and in-house delivery.
-          </p>
         </div>
       </section>
       <Closing />

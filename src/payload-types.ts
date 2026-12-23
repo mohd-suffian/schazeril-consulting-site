@@ -300,6 +300,7 @@ export interface PageCopy {
     | 'diagnosis'
     | 'dialogue'
     | 'transform'
+    | 'capability'
     | 'about'
     | 'founder'
     | 'contact'

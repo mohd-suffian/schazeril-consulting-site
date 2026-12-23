@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       { source: '/situation-performance', destination: '/diagnosis', permanent: false },
       { source: '/situation-transformation', destination: '/transform#o2', permanent: false },
       { source: '/situation-decisions', destination: '/transform#o3', permanent: false },
-      { source: '/programme-transformation-orchestration-lab', destination: '/transform#programs', permanent: false },
+      { source: '/programme-transformation-orchestration-lab', destination: '/transform/capability', permanent: false },
       { source: '/how-we-help', destination: '/transform', permanent: false },
       { source: '/books', destination: '/ideas/books', permanent: false },
       { source: '/podcasts', destination: '/ideas/podcasts', permanent: false },

@@ -163,7 +163,7 @@ export default async function DialoguePage() {
           </div>
           <p className="note" style={{ marginTop: "24px" }}>
             Executive Dialogues are leadership conversations. Structured capability-development programs sit under{' '}
-            <Link href="/transform#programs">Transform</Link>
+            <Link href="/transform/capability">Capability Development</Link>
             .
           </p>
         </div>
