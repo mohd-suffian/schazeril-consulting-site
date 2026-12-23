@@ -11,6 +11,8 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - Books: the cover in the book pop-up keeps its proportions instead of being cut off at the sides.
 
 ### Changed (staging clean-up, 23 Dec 2026)
+- How We Help: Our approach section re-laid out to read in order: intro, the four EXOSYSTEM elements across the full
+  width, then how they work together beside the three points. Copy unchanged.
 - Dialogue: the sample upcoming sessions and the photo placeholders are hidden until SC supplies dates and photos; the
   Scaling Without Chaos section runs full width meanwhile. The link to Capability Development moved under Formats.
 - Ideas: the note about Sample items shows only when a Sample item is published.

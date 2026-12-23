@@ -585,3 +585,15 @@ sup.tm{font-size:.5em;line-height:0;vertical-align:super;margin-left:.05em;lette
 .modules li > span:first-child{font-family:var(--serif);font-size:22px;color:var(--navy);line-height:1.3}
 .modules .caps{color:var(--gold);font-size:11px;flex:none}
 @media (max-width:640px){.modules li{flex-direction:column;align-items:flex-start;gap:4px}}
+
+/* How We Help: Our approach layout (23 Dec 2026) */
+.approach-head{max-width:780px}
+.approach .copy{margin-top:16px;line-height:1.75;color:#c9d1e3}
+.approach .copy.strong{color:var(--white);font-weight:600}
+.approach-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:12px}
+.approach-intro .copy{margin-top:0}
+.dims.four{grid-template-columns:repeat(4,1fr);margin-top:48px}
+.approach-body{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;margin-top:56px;align-items:start}
+.approach-body .copy:first-child{margin-top:0}
+@media (max-width:1024px){.dims.four{grid-template-columns:1fr 1fr}.approach-intro,.approach-body{grid-template-columns:1fr;gap:16px 0}.approach-body{gap:40px}}
+@media (max-width:640px){.dims.four{grid-template-columns:1fr}}

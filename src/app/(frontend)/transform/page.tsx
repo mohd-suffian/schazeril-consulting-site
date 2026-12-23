@@ -157,48 +157,26 @@ export default async function TransformPage() {
         </div>
       </section>
       <section className="section navy" id="approach">
-        <div className="wrap exo">
-          <div>
+        {/* Reads in order: intro, the four elements, then how they work together (layout change 23 Dec 2026; copy is SC's, 20 Dec). */}
+        <div className="wrap approach">
+          <div className="approach-head">
             <div className="caps">Our approach</div>
             <h2 className="h2" style={{ marginTop: "14px" }}>The High-Performance EXOSYSTEM<sup className="tm">™</sup></h2>
             <p className="lead"><b>Performance at Scale Is a System, Not an Initiative.</b></p>
+          </div>
+          <div className="approach-intro">
             <p className="copy">
               The High-Performance EXOSYSTEM<sup className="tm">™</sup> is SC&apos;s way of understanding how an organization works as one interconnected system.
             </p>
             <p className="copy">
               Organizational performance does not come from isolated improvements in structure, processes or people. It emerges when four essential elements work together.
             </p>
-            <p className="copy">
-              These four elements are interdependent. A well-designed process cannot perform effectively when decisions are constantly escalated. Empowerment cannot flourish without clear authority and accountability. Management systems lose their value when they are disconnected from how work actually gets done.
-            </p>
-            <p className="copy">
-              The EXOSYSTEM<sup className="tm">™</sup> brings these elements together to help organizations reduce friction, strengthen organizational coherence and deliver sustained performance.
-            </p>
-            <p className="copy strong">
-              Because performance is not engineered through isolated initiatives. It is built through how the entire organization works together.
-            </p>
-            <div className="statements" style={{ marginTop: "30px" }}>
-              <div className="statement">
-                <h3>Whole-organization perspective</h3>
-                <p>Strategy, structure, process and behavior treated as one system.</p>
-              </div>
-              <div className="statement">
-                <h3>Senior, hands-on practitioners</h3>
-                <p>Experience from running transformation, not only advising on it.</p>
-              </div>
-              <div className="statement">
-                <h3>Adoption and sustained change</h3>
-                <p>Success measured by what still works after SC steps back.</p>
-              </div>
-            </div>
           </div>
-          <div className="dims">
+          <div className="dims four">
             <div className="dim">
               <small>01</small>
               <b>Management System</b>
-              <p>
-                How strategy, goals and reviews connect, so every level knows what matters and who owns it.
-              </p>
+              <p>How strategy, goals and reviews connect, so every level knows what matters and who owns it.</p>
             </div>
             <div className="dim">
               <small>02</small>
@@ -214,6 +192,33 @@ export default async function TransformPage() {
               <small>04</small>
               <b>Empowerment</b>
               <p>The routines and leadership behaviors that let people act like owners.</p>
+            </div>
+          </div>
+          <div className="approach-body">
+            <div>
+              <p className="copy">
+                These four elements are interdependent. A well-designed process cannot perform effectively when decisions are constantly escalated. Empowerment cannot flourish without clear authority and accountability. Management systems lose their value when they are disconnected from how work actually gets done.
+              </p>
+              <p className="copy">
+                The EXOSYSTEM<sup className="tm">™</sup> brings these elements together to help organizations reduce friction, strengthen organizational coherence and deliver sustained performance.
+              </p>
+              <p className="copy strong">
+                Because performance is not engineered through isolated initiatives. It is built through how the entire organization works together.
+              </p>
+            </div>
+            <div className="statements">
+              <div className="statement">
+                <h3>Whole-organization perspective</h3>
+                <p>Strategy, structure, process and behavior treated as one system.</p>
+              </div>
+              <div className="statement">
+                <h3>Senior, hands-on practitioners</h3>
+                <p>Experience from running transformation, not only advising on it.</p>
+              </div>
+              <div className="statement">
+                <h3>Adoption and sustained change</h3>
+                <p>Success measured by what still works after SC steps back.</p>
+              </div>
             </div>
           </div>
         </div>
