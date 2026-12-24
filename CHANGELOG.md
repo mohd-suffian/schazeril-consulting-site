@@ -4,6 +4,9 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Added (spam protection)
+- ALTCHA check on the contact form: an "I'm not a robot" box that the visitor's browser verifies with a short proof-of-work (about 1 to 3 seconds), starting when they first click into the form. Self-hosted: no cookies, no third-party service, no puzzles. The server rejects any inquiry without a valid, unexpired, unused solution. Works alongside the existing hidden honeypot field.
+
 ### Changed (SC feedback of 23 Dec 2026)
 - Capability Development: each program shows its primary focus (Leadership, Organization or Individual) as a small tag, with a key above the flagship programs.
 

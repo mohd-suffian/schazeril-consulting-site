@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense, useActionState } from 'react'
 
 import { submitEnquiry, type EnquiryState } from '@/app/(frontend)/contact/actions'
+import { AltchaField } from '@/components/AltchaField'
 import { INTEREST_OPTIONS } from '@/lib/interests'
 
 const OPTIONS = INTEREST_OPTIONS
@@ -53,6 +54,7 @@ function EnquiryForm() {
       <div style={{ position: 'absolute', left: '-10000px' }} aria-hidden="true">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
+      <AltchaField />
       <div>
         <button className="btn btn-navy" type="submit" disabled={pending}>{pending ? 'Sending...' : 'Send inquiry'}</button>
       </div>

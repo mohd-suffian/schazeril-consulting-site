@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 import { after } from 'next/server'
 
+import { altchaVerified } from '@/lib/altcha'
 import { sendConfirmation } from '@/lib/confirmation-email'
 import { getSettings, payloadClient } from '@/lib/content'
 import { sendEnquiryAlert } from '@/lib/enquiry-alert'
@@ -24,6 +25,11 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
   const interest = field(fd, 'interest', 40)
   if (!name || !EMAIL.test(email)) {
     return { status: 'error', message: 'Please enter your full name and a valid work email.' }
+  }
+
+  // ALTCHA proof-of-work: stops automated submissions without asking visitors to solve puzzles.
+  if (!(await altchaVerified(fd.get('altcha')))) {
+    return { status: 'error', message: 'Please tick "I\'m not a robot" and wait for the check to finish, then send again.' }
   }
 
   try {
