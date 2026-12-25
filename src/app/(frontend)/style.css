@@ -616,3 +616,7 @@ a.focus:hover,a.focus:focus-visible{box-shadow:0 0 0 2px var(--white),0 0 0 4px 
 
 /* ALTCHA check on the contact form, in the site's colors */
 .altcha-field altcha-widget{--altcha-color-primary:var(--navy);--altcha-color-base:#fff;--altcha-border-color:var(--stone);--altcha-border-radius:10px;--altcha-max-width:100%;font-family:var(--sans)}
+
+/* confirmation for the ?notrack=1 / ?notrack=0 link */
+.notrack-note{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:440px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:10px;background:var(--white);color:var(--ink,#1c2230);border:1px solid var(--stone);border-left:6px solid var(--teal);font-size:15px;box-shadow:0 12px 34px rgba(20,35,79,.28)}
+.notrack-note button{background:none;border:0;padding:4px 0;color:var(--navy);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}

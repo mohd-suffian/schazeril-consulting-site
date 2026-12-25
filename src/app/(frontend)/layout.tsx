@@ -4,8 +4,10 @@ import React from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { NoTrackNotice } from '@/components/NoTrackNotice'
 import { SiteScripts } from '@/components/SiteScripts'
 import { getSettings } from '@/lib/content'
+import { gaScript } from '@/lib/noTrack'
 import './style.css'
 
 // Content comes from Payload at request time, so CMS edits show immediately and builds need no database.
@@ -43,11 +45,12 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <main>{children}</main>
         <Footer />
         <SiteScripts />
+        <NoTrackNotice />
         {ga ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
             <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}',{anonymize_ip:true});`}
+              {gaScript(ga)}
             </Script>
           </>
         ) : null}
