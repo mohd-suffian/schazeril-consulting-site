@@ -5,6 +5,8 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 ## [Unreleased]
 
 ### Changed (SC feedback of 24 Dec 2026)
+- Capability Development: each dimension has one solid color (navy, dark gold, teal) used on its card label, top edge and
+  every program tag, so the link between dimensions and programs is clear. Teal is new to the site palette.
 - Capability Development: SC's introduction to the three dimensions added above the cards. Dimension and flagship cards
   share a color per dimension, and the tags in the key and on the flagship programs link to the dimension card.
 
