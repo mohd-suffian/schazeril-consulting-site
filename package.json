@@ -1,6 +1,6 @@
 {
   "name": "schazeril-consulting-site",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Schazeril Consulting website: Next.js + Payload CMS + PostgreSQL",
   "license": "UNLICENSED",
