@@ -8,9 +8,9 @@ import { getPageCopy, pageMetadata } from '@/lib/content'
 const KEY = 'capability'
 
 const PHILOSOPHY = [
-  { n: '01', area: 'Leadership', q: 'Are we equipping leaders to lead?', p: 'Direction, alignment and leadership effectiveness.' },
-  { n: '02', area: 'Organization', q: 'Are we equipping the organization to perform?', p: 'Systems, processes and transformation capabilities.' },
-  { n: '03', area: 'Individual', q: 'Are we equipping people to contribute?', p: 'Personal, professional and workforce readiness.' },
+  { n: '01', area: 'Leadership' as Area, q: 'Are we equipping leaders to lead?', p: 'Direction, alignment and leadership effectiveness.' },
+  { n: '02', area: 'Organization' as Area, q: 'Are we equipping the organization to perform?', p: 'Systems, processes and transformation capabilities.' },
+  { n: '03', area: 'Individual' as Area, q: 'Are we equipping people to contribute?', p: 'Personal, professional and workforce readiness.' },
 ]
 
 const FLAGSHIPS = [
@@ -51,17 +51,23 @@ const MODULES = [
   ['Finance Without Chaos', 'Individual'],
 ] as const
 
-// Primary focus of each program, as a small tag (SC feedback, 23 Dec 2026).
+// Primary focus of each program, as a small tag (SC feedback, 23 Dec 2026). Flagship tags link up to the matching
+// dimension card, and the dimension and flagship cards share the tag's color (SC feedback, 24 Dec 2026).
 type Area = 'Leadership' | 'Organization' | 'Individual'
 
 function Focus({ area }: { area: Area }) {
   return <span className={`focus focus-${area.toLowerCase()}`}>{area}</span>
 }
 
+function FocusLink({ area }: { area: Area }) {
+  const key = area.toLowerCase()
+  return <a className={`focus focus-${key}`} href={`#dimension-${key}`} title={`See the ${area} dimension`}>{area}</a>
+}
+
 function FocusKey() {
   return (
     <p className="focus-key">
-      Each program is tagged by its primary focus: <Focus area="Leadership" /> <Focus area="Organization" /> <Focus area="Individual" />
+      Each program is tagged by its primary focus: <FocusLink area="Leadership" /> <FocusLink area="Organization" /> <FocusLink area="Individual" />
     </p>
   )
 }
@@ -92,10 +98,16 @@ export default async function CapabilityPage() {
       </section>
       <section className="section" id="philosophy">
         <div className="wrap">
-          <div className="head"><h2 className="h2">Our capability development philosophy</h2></div>
+          <div className="head">
+            <h2 className="h2">Our capability development philosophy</h2>
+            <p className="lead">
+              Building organizational capability requires more than developing individual skills. It involves strengthening leadership, improving how the organization works, and preparing people to contribute effectively.
+            </p>
+            <p className="lead">SC approaches capability development through three interconnected dimensions:</p>
+          </div>
           <div className="boxes">
             {PHILOSOPHY.map((x) => (
-              <div className="box" key={x.n}>
+              <div className={`box area area-${x.area.toLowerCase()}`} id={`dimension-${x.area.toLowerCase()}`} key={x.n}>
                 <div className="caps">{x.n} · {x.area}</div>
                 <h3>{x.q}</h3>
                 <p>{x.p}</p>
@@ -112,10 +124,10 @@ export default async function CapabilityPage() {
           </div>
           <div className="boxes flagships">
             {FLAGSHIPS.map((f) => (
-              <div className="box flagship" key={f.n}>
+              <div className={`box flagship area area-${f.area.toLowerCase()}`} key={f.n}>
                 <div className="flagship-top">
                   <div className="caps">Flagship {f.n}</div>
-                  <Focus area={f.area} />
+                  <FocusLink area={f.area} />
                 </div>
                 <h3>{f.title}</h3>
                 <p className="for">{f.sub}</p>

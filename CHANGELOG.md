@@ -4,6 +4,10 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 
 ## [Unreleased]
 
+### Changed (SC feedback of 24 Dec 2026)
+- Capability Development: SC's introduction to the three dimensions added above the cards. Dimension and flagship cards
+  share a color per dimension, and the tags in the key and on the flagship programs link to the dimension card.
+
 ### Added (spam protection)
 - ALTCHA check on the contact form: an "I'm not a robot" box that the visitor's browser verifies with a short proof-of-work (about 1 to 3 seconds), starting when they first click into the form. Self-hosted: no cookies, no third-party service, no puzzles. The server rejects any inquiry without a valid, unexpired, unused solution. Works alongside the existing hidden honeypot field.
 
