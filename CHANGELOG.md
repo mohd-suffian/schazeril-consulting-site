@@ -8,6 +8,9 @@ All notable changes to the Schazeril Consulting website. Versions follow MAJOR.M
 - "Don't count me" link: opening any page with `?notrack=1` keeps that browser out of Google Analytics, `?notrack=0` counts it
   again. A short message confirms the choice.
 
+### Changed
+- Privacy Policy, section 06: names Google Analytics, its cookies and processing outside Malaysia.
+
 ## [0.4.0] - 2026-12-25 (staging, for SC review)
 
 ### Changed (SC feedback of 24 Dec 2026)

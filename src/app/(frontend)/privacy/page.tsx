@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
           <h1 className="h1" style={{ fontSize: "clamp(38px,4.4vw,60px)" }}>{copy.heroTitle}</h1>
           <p className="lead">{copy.heroLead}</p>
           <div className="chips">
-            <span className="chip">Last updated: 19 December 2026</span>
+            <span className="chip">Last updated: 25 December 2026</span>
             <span className="chip">Applies to: this website and our services</span>
           </div>
           <div className="keypoints">
@@ -116,7 +116,7 @@ export default async function PrivacyPage() {
             <section id="s6">
               <h2><span>06</span>Cookies and analytics</h2>
               <p>
-                This website uses analytics to understand which pages are useful. It does not use advertising cookies. Your browser also loads fonts from Google Fonts. Video podcasts are embedded from YouTube in privacy-enhanced mode, so YouTube sets cookies only when you play a video.
+                This website uses Google Analytics to understand how visitors find and use it, such as the pages viewed, the time spent and the general location. Google Analytics sets cookies in your browser, and Google may process this data outside Malaysia. We do not use advertising cookies. You can block or delete cookies in your browser settings. Your browser also loads fonts from Google Fonts. Video podcasts are embedded from YouTube in privacy-enhanced mode, so YouTube sets cookies only when you play a video.
               </p>
             </section>
             <section id="s7">
